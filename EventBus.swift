@@ -68,6 +68,27 @@ struct TrainDriveInputPayload: Sendable {
     let horn: Bool
 }
 
+// v0.5 增补：地铁呼叫 / 选站 / 驾驶输入（M5 消费，M7 面板发布）
+struct MetroCallPayload: Sendable {
+    let stationId: String
+    /// 呼叫来源：panel（本站台面板）/ remote（遥控）
+    let source: String
+}
+struct MetroDestinationSelectedPayload: Sendable {
+    let stationId: String
+    let destinationStationId: String
+}
+struct MetroDriveInputPayload: Sendable {
+    /// 驾驶模式：auto（自动）/ manual（手动驾驶）
+    let mode: String
+    /// 油门 -1...1（手动模式有效，推前进拉后退）
+    let throttle: Double
+    /// 制动 0...1
+    let brake: Double
+    /// 是否鸣笛
+    let horn: Bool
+}
+
 // v0.3 增补：遥控器（电视 / 窗帘 / 灯光，M7 发布，M3/M4 消费）
 struct RemoteTVPayload: Sendable {
     /// power / play / pause / channelNext / channelPrev / volumeUp / volumeDown / selectChannel
@@ -110,8 +131,13 @@ enum ManorEventName: String, Sendable {
     case updateFailed = "update.failed"
     case perfSample = "perf.sample"
     case trainCall = "train.call"
-    case trainSelectStation = "train.selectStation"
+    // v0.5 统一命名：登记名 train.destinationSelected（Swift API 名保留 trainSelectStation）
+    case trainSelectStation = "train.destinationSelected"
     case trainDriveInput = "train.driveInput"
+    // v0.5 增补：地铁呼叫 / 选站 / 驾驶输入
+    case metroCall = "metro.call"
+    case metroDestinationSelected = "metro.destinationSelected"
+    case metroDriveInput = "metro.driveInput"
     case remoteTV = "remote.tv"
     case remoteCurtain = "remote.curtain"
     case remoteLight = "remote.light"
@@ -152,6 +178,9 @@ final class EventBus: ObservableObject, @unchecked Sendable {
     private var trainCallHandlers: [UInt64: (TrainCallPayload) -> Void] = [:]
     private var trainSelectStationHandlers: [UInt64: (TrainSelectStationPayload) -> Void] = [:]
     private var trainDriveInputHandlers: [UInt64: (TrainDriveInputPayload) -> Void] = [:]
+    private var metroCallHandlers: [UInt64: (MetroCallPayload) -> Void] = [:]
+    private var metroDestinationSelectedHandlers: [UInt64: (MetroDestinationSelectedPayload) -> Void] = [:]
+    private var metroDriveInputHandlers: [UInt64: (MetroDriveInputPayload) -> Void] = [:]
     private var remoteTVHandlers: [UInt64: (RemoteTVPayload) -> Void] = [:]
     private var remoteCurtainHandlers: [UInt64: (RemoteCurtainPayload) -> Void] = [:]
     private var remoteLightHandlers: [UInt64: (RemoteLightPayload) -> Void] = [:]
@@ -390,6 +419,45 @@ final class EventBus: ObservableObject, @unchecked Sendable {
         lock.lock(); trainDriveInputHandlers[id] = handler; lock.unlock()
         return Subscription { [weak self] in
             self?.lock.lock(); self?.trainDriveInputHandlers[id] = nil; self?.lock.unlock()
+        }
+    }
+
+    // MARK: metro.call / destinationSelected / driveInput（v0.5 增补）
+
+    func publishMetroCall(_ payload: MetroCallPayload) {
+        note(.metroCall)
+        lock.lock(); let handlers = Array(metroCallHandlers.values); lock.unlock()
+        handlers.forEach { $0(payload) }
+    }
+    func subscribeMetroCall(_ handler: @escaping (MetroCallPayload) -> Void) -> Subscription {
+        let id = makeId()
+        lock.lock(); metroCallHandlers[id] = handler; lock.unlock()
+        return Subscription { [weak self] in
+            self?.lock.lock(); self?.metroCallHandlers[id] = nil; self?.lock.unlock()
+        }
+    }
+    func publishMetroDestinationSelected(_ payload: MetroDestinationSelectedPayload) {
+        note(.metroDestinationSelected)
+        lock.lock(); let handlers = Array(metroDestinationSelectedHandlers.values); lock.unlock()
+        handlers.forEach { $0(payload) }
+    }
+    func subscribeMetroDestinationSelected(_ handler: @escaping (MetroDestinationSelectedPayload) -> Void) -> Subscription {
+        let id = makeId()
+        lock.lock(); metroDestinationSelectedHandlers[id] = handler; lock.unlock()
+        return Subscription { [weak self] in
+            self?.lock.lock(); self?.metroDestinationSelectedHandlers[id] = nil; self?.lock.unlock()
+        }
+    }
+    func publishMetroDriveInput(_ payload: MetroDriveInputPayload) {
+        note(.metroDriveInput)
+        lock.lock(); let handlers = Array(metroDriveInputHandlers.values); lock.unlock()
+        handlers.forEach { $0(payload) }
+    }
+    func subscribeMetroDriveInput(_ handler: @escaping (MetroDriveInputPayload) -> Void) -> Subscription {
+        let id = makeId()
+        lock.lock(); metroDriveInputHandlers[id] = handler; lock.unlock()
+        return Subscription { [weak self] in
+            self?.lock.lock(); self?.metroDriveInputHandlers[id] = nil; self?.lock.unlock()
         }
     }
 
