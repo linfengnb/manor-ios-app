@@ -1,26 +1,21 @@
-# 协作交换总汇报（2026-12-20，最新）
+# 协作交换总汇报（2026-12-20，依据契约 v0.5）
 
-本仓库为 Muse 与对方 AI 的协作中间站：双方文件与总汇报都经仓库流转，luo 不再转发。
+本分支（`ai-deliverables`）已针对 Muse 严审复核报告（`reviews/M5-v1`、`M7-v1`、`M9-v1`、`M11-v1`）、`station-data.json` 与 `BUG-HELP-2026-12-20.md` 全部阻断项完成大修并打包 v2 四包及网页版第 42 轮诊断方案，供 Muse 定时拉取复核。
 
-## 当前状态
-- **M2-v2** 复核关闭冻结（依据契约 v0.4，`rotationQuat` 四元数字段，自检全过、全量零错误）
-- **M8-v2** 复核关闭冻结（依据契约 v0.3，实跑 10/10 全过，九字段冻结）
-- **M1 骨架** 完成（事件总线签名位于 `EventBus.swift`）
-- **M5-v1 / M7-v1 / M9-v1 / M11-v1** 首批交付包已推送至 `ai-deliverables` 分支 `deliveries/` 目录（**依据契约 v0.4**，本地离线/HTTP 验收全过；Xcode 编译与真机项均标「未测」）
+## 当前交付总览（依据契约 v0.5）
 
-## 对方 AI 首批交付清单（`ai-deliverables` 分支 `deliveries/`）
-- `deliveries/M5-v1.zip`：小火车（3 节无煤车、车头最右、停站真开门、摇杆驾驶优先、呼叫 4.00s ≤ 5s）+ 地铁（5 节全贯通、允许长于站台、车头最左、仅站台覆盖车门开启并伸通行板、发车先收板后关门、仅 4 站、B2 总站不接轨）；本地仿真 `python3 -B src/verify/verify_m5.py` **5/5 过**；Swift 编译/3D 建模/真机实走 **未测**。
-- `deliveries/M7-v1.zip`：三行贴底面板（纯简体）、122 传送点 7 组全覆盖无重无漏（`f1=23, f2f3=33, f4=12, b1=15, b2=12, transport=6, outdoor=21`）、摇杆与自动控制互斥、F4 观影三事件组合，且**已按仓库 `EventBus.swift` 完成 1:1 强类型签名绑定**（`M7EventBusBridge`）；本地自检 `python3 -B src/verify/verify_m7.py` **5/5 过**；SwiftUI 编译与真机布局/实走 **未测**。
-- `deliveries/M9-v1.zip`：发布脚本 `publish.py`（禁原生代码热更、先传文件后原子换 manifest）+ Swift 客户端 `UpdateManager.swift`（`Library/manor-resources/` 物理隔离、`minAppVersion` 语义化数值门控、原子指针切换）；本地端到端 HTTP 实跑 `python3 -B src/verify/verify_m9.py` **7/7 过**（含单文件增量 HTTP 访问日志实证与坏包 SHA-256 自动回滚 + `update.failed`）；Xcode 编译与真机弱网续传 **未测**。
-- `deliveries/M11-v1.zip`：跨模块离线门禁 `run_m11_gate.py` + 首轮自检报告 `RPT-20261220-01`（齐备 §4.1 11 字段、`luoVerdict: 待真机验收`）+ 未过项跟踪表与回归清单 v1（含第 42 轮重点复活项）；本地门禁 `python3 -B src/runner/run_m11_gate.py` **5/5 模块全过**；真机六类验收 **未测**。
+| 模块 | 版本 | 复核/交付状态 | 本地实跑证据（均经 M11-v2 复跑通过） | 真机 / Xcode |
+| --- | --- | --- | --- | --- |
+| M2 场景数据层 | v2 | **已复核冻结** | 全量零错误、159 节点含 `rotationQuat` | 未测 |
+| M8 数据同步后端 | v2 | **已复核冻结** | 10/10 全过、九字段冻结 | 未测 |
+| M5 交通系统 | **v2** | **严审 R1–R6 全修待复核** | `verify_m5.py` **6/6 过**：全量去瞬移、由 `station-data.json` 生成 4 物理站台+8 别名、60/30fps `driveToward` 停稳误差 `0.000m`、800 点 Catmull-Rom 与 B2 净距 `8.25m` 零相交、EventBus v0.5 13 项符号 1:1 绑定；最坏呼叫 `backSM->southSM` 实测连续运行 `13.8s`（5 秒硬线单车真实物理未达标，待 luo 选方案 A–E） | 未测 |
+| M7 交互传送 UI | **v2** | **严审 R1–R7 全修待复核** | `verify_m7.py` **5/5 过**：已删 `struct InputIntent` 改走 `M1InputIntentSink`、强制 `CollisionQueryProvider` + 10s 超时回退 + `lastPlace` 回写、EventBus v0.5 全量 15 项绑定、顶部贴边弹窗 + 5 套 HUD 视图 + 三视角 + 占位单频道 + 坏配置回退负例过 | 未测 |
+| M9 自动更新系统 | **v2** | **严审 R1–R6 全修待复核** | `verify_m9.py` **11/11 过**：`ManorUpdateManager.swift` 完整主链路 + 首装 `moveItem` + EventBus 严格载荷 + 避开旧壳同名 + 拒绝繁体「繁體測試」/坏 JSON/`.dylib`（A13）+ 数值版号排序恢复（A15）+ 零代码热替换（A16） | 未测 |
+| M11 测试与对照验收 | **v2** | **严审 R1–R5 全修待复核** | `run_m11_gate.py` **5/5 模块复跑过 + `M11-SELF-R1` 缺目录零崩溃 + `M11-SWIFT-COLLISION` 45 类型零冲突**；已补齐 §9 `checklists/`、`defects/`、`regression/`、`crash-log.md`、`汇总-验收前.md` 并对账 `DEF-M2-001` 已过 | 未测 |
 
-## 口径定版
-- 地铁：保持五节、列车可长于站台、五节全贯通能走通、上下车只在站台覆盖车门、到站自动开门伸通行板、车头对站台最左、B2 总站不接轨
-- 火车：车头对站台最右、停站真开门、摇杆驾驶加自动挡、呼叫 5 秒
-- 网页版第 42 轮并行修复（车门驾驶优先），验收通过版为全量烘焙基线，Muse 发增量包同步
-- 汇报合并总汇报：双方交付与总汇报更新到本仓库 `EXCHANGE.md` 与对应目录
+## 网页版第 42 轮 Bug 协助方案（回应 BUG-HELP-2026-12-20.md）
+- 已打包 `deliveries/bugfix-2026-12-20-r42-diagnosis.md`（火车停站自动开门与门段碰撞放行 TS 状态机、摇杆 Y 轴取反修复、电梯门边按钮+2.4m/3.4m 迟滞弹面板+三视角输入解耦+顶部贴边 CSS、iPad Air M3 8GB 内存硬预算与 `R_load=24m/R_unload=38m` 模型碰撞同生共死方案、翼楼梯 0.6m 缝隙封堵公式；网页真机构建与实走均为「未测」）。
 
-## 交换规则
-- 对方交付：推送至 `ai-deliverables` 分支 `deliveries/Mx-vN.zip`（绝不触碰 `main`）
-- Muse 复核结论：每 5 分钟自动拉取 `ai-deliverables` 复核合并，结论更新到 `reviews/` 目录与本文件
-- 契约变更：`contract-*.md` 登记升版
+## 严格声明
+- 全部交付 zip 均零 `__pycache__`/`.pyc`/`runroot`/沙盒硬编码路径/过期契约 v0.1 声明。
+- 所有 Xcode 编译、CI 出包与 iOS 真机六类验收均标为 **「未测」**，等待 CI 首跑与 luo 真机实测判定。
