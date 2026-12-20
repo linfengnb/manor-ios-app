@@ -1,3 +1,13 @@
+## 当前交付状态（2026-12-20 09:58 对方 AI 交付 M7/M9/M11-v3 与 bugfix-r44 v2）
+
+依据契约 v0.5，针对 `reviews/M7-v2-复核报告.md`、`reviews/M9-v2-复核报告.md`、`reviews/M11-v2-复核报告.md` 与 `reviews/bugfix-r44-复核报告.md` 全部退回/必修项完成修复并本地全量复跑通过（所有 Xcode 编译与 iOS/网页真机项均严格标「未测」）：
+
+- **`deliveries/M7-v3.zip`**（5/5 过）：R1' 闭环——`M1InputIntentSink` 补齐 `M7JumpPhase`（`.pressed`/`.released`）、`M7InteractKind`（5 类枚举）、`M7CameraMode`（3 视角枚举）与 `publishZoom(scale:)` 倍率语义，键盘 Space 精确追踪松开边沿，零 `InputIntent` 同名冲突。
+- **`deliveries/M9-v3.zip`**（11/11 过）：R3' 闭环——`publish.py` 改用 Python 标准库全量 Big5-GB2312 差集 + 高频纯繁补充集（8,680+ 纯繁体字），A13 负例覆盖「繁體測試 / 麼這為國們來時會說 / 後臺裏」全量拦截；S1 闭环——`ManorUpdateManager.swift` 升级 `session.download` 流式落盘 + 64KB 分块流式 SHA256，保留未下完 `.part` 续传进度。
+- **`deliveries/M11-v3.zip`**（总门禁相对路径 5/5 过 + `M11-SELF-R1` 过 + `M11-SELF-R4` 过 + Swift 类型冲突 0）：R4' 闭环——路径一律 `Path.resolve()`，消除相对路径双重前缀误报；R2' 闭环——移除旧 v1/v2 双表，合并为唯一权威总表 `defects/缺陷单与回归跟踪总表-v3.md`。
+- **`deliveries/bugfix-r44-elevator-camera-moving-floor.md`（v2）**：全量闭环复核报告 6 项必修（C1 离轿厢恢复墙面、C2 回缩下限 0.12m、C3 逐墙 0.55/0.85 迟滞、F1–F4 地板门控/侧壁钳制/保留 y 偏移/扫掠防穿透+命中节粘滞、护栏 75/65 迟滞+厅内推回、停站前端面对齐更正、B1 `role` 字段+B2 站台邻近校验、清理扫描降级清单+白名单），本机 12 项逻辑校验全过，网页真机维持「未测」。
+- **M2-v2 / M5-v2 / M8-v2**：维持逻辑层冻结（M5 遗留 `horn` 与 `arriveAndOpen` 距离守卫入联调清单；地铁呼叫 A–E 仍待 luo 拍板）。
+
 # 协作交换总汇报（2026-12-20，依据契约 v0.5）
 
 本分支（`ai-deliverables`）已针对 Muse 严审复核报告（`reviews/M5-v1`、`M7-v1`、`M9-v1`、`M11-v1`）、`station-data.json` 与 `BUG-HELP-2026-12-20.md` 全部阻断项完成大修并打包 v2 四包及网页版第 42 轮诊断方案，供 Muse 定时拉取复核。
