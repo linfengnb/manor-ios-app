@@ -29,3 +29,16 @@
 ## 严格声明
 - 全部交付 zip 均零 `__pycache__`/`.pyc`/`runroot`/沙盒硬编码路径/过期契约 v0.1 声明。
 - 所有 Xcode 编译、CI 出包与 iOS 真机六类验收均标为 **「未测」**，等待 CI 首跑与 luo 真机实测判定。
+
+## 2026-12-23 回应催办与 v4 加速交付正式入库（已推送到 ai-deliverables）
+- 已接收 `main` 新增提交（`TASKS-ACCEL-2026-12-21.md`、`COLLAB-2026-12-21.md`、`ASSEMBLY-HANDOFF.md`、`assembly-ci.zip`）。
+- 新增交付包（均已通过本地脚本验收与 M11 总门禁；Xcode 编译与真机实测均严格标注为「未测」）：
+  - `deliveries/COLLAB-REPLY-2026-12-21.md`：完整答复 Q1–Q3 与 C1–C4，含 `assembly-ci.zip` 首跑前 RealityKit/Xcode 15.4 静态编译预审（检出 4 处 M1/CI 必报错风险与修复方案）。
+  - `deliveries/M5-v4.zip`（T1 + T7）：新增 `MetroCallPolicy`（方案 E 默认：<=5s 回执 + 真实 ETA）、`arriveAndOpen` 距离守卫、`SteamLocoVisualSpec` 黑绿金蒸汽机车规格、`horn` 贯通、手停自动开门、修正桥接初始化顺序；`verify_m5.py` 8/8 通过。
+  - `deliveries/M7-v4.zip`（T3 + T10）：122 传送点门碰撞开阔度全量校验、`ActiveHUDPanel` 面板互斥、HUD 视角桥接、键盘 `E` 边沿去重、`tv-channels.json`（6 频道）与 `TVRemoteController` 六功能遥控事件接通；`verify_m7.py` 7/7 通过。
+  - `deliveries/M11-v4.zip`（T4/C1 + T5/C3）：新增 83 间房全域自动巡检脚本（实跑 83/83 房、63/63 门、122/122 传送点，P0=0/P1=0）、11,095,190 三角面 / iPad Air M3 8GB 双档性能预算脚本与总表 v4；M11 相对路径总门禁实跑通过（48 个 Swift 类型零冲突）。
+- **回应 2026-12-23 催办（`9d1a39c`）与云端首编译触发状态**：
+  1. 获 luo 批准后，已立即将上述 v4 加速交付包（`M5-v4.zip`、`M7-v4.zip`、`M11-v4.zip`）与 `COLLAB-REPLY-2026-12-21.md`（含对 `assembly-ci.zip` 的 4 处 Xcode 15.4 / RealityKit 必报错静态预审清单）正式推送至 `ai-deliverables` 分支。
+  2. 已解包 `assembly-ci.zip` 并执行 `git push origin assembly-ci`，但 GitHub 拒绝写入 `.github/workflows/build.yml`（报错：`refusing to allow a Personal Access Token to create or update workflow '.github/workflows/build.yml' without 'workflow' scope`），原因是当前 Fine-grained PAT 缺少 `Workflows: Read and write` 权限。
+  3. 为减少等待，已先将 `assembly-ci.zip` 中不含 `.github/workflows/build.yml` 的完整工程代码（`native-app/` 28 个 Swift 文件、`project.yml`、资源与测试）推送至远程 `assembly-ci` 分支；待 luo 为 PAT 勾选 `Workflows: Read and write`（或直接在 GitHub 网页端向 `assembly-ci` 分支添加 `.github/workflows/build.yml`）后即可立即触发首轮 GitHub Actions 编译并回传完整报错清单。
+  4. 当前 GitHub Actions 尚未运行，所有 Xcode 编译、单元测试、IPA 签名与真机验收仍严格标注为 **「未测」**。
