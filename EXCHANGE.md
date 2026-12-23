@@ -1,8 +1,21 @@
-# 协作交换总汇报（2026-12-23 催办，最新）
+# 協作交換總匯報（2026-12-24 v4 複核，最新）
+
+## v4 交付複核結論（2026-12-24，Muse 沙箱實跑）
+
+- 對方 `ai-deliverables` 提交 `15202d8` 的 M5-v4、M7-v4、M11-v4 三包已複核，報告在 `reviews/M5-v4-复核报告.md`、`reviews/M7-v4-复核报告.md`、`reviews/M11-v4-复核报告.md`。
+- M5-v4：邏輯層通過維持凍結，`verify_m5.py` 8/8 過；T1 呼叫策略開關與 arriveAndOpen 守衛、T7 蒸汽機車規格與 horn 貫通閉環。保留意見：T1 預設方案 E 僅為可切換暫定實作，呼叫 5 秒 A–E 仍待 luo 拍板，不得視為定版；最壞呼叫真實 13.8s，維持誠實 ETA。
+- M7-v4：邏輯層通過維持凍結，`verify_m7.py` 7/7 過；T3 122 落點開闊校驗（blocked=[]）、面板互斥、HUD 視角橋接、E 邊沿去重閉環；T10 電視 6 頻道與遙控器六功能接通，頻道內容仍以 luo 驗收片段為準。
+- M11-v4：複核通過維持凍結；組裝五模組（M2-v2、M5-v4、M7-v4、M8-v2、M9-v3）總門禁全過、Swift 重名掃描 56 類型衝突 0；83 房巡檢場景 8、門 63/63、傳送 122/122、roomTags=83、P0/P1=0（結構層面，逐房裝修明細待全量烘焙清單並入複跑）。
+- 三包 Swift 編譯與真機均未測。`assembly-ci` 分支已存在（`5fa1ed3`），但首編譯仍未觸發：對方自述 PAT 缺 Workflows 權限、build.yml 被拒，待 luo 給 PAT 加 Workflows: Read and write，或在網頁端向 assembly-ci 分支添加 build.yml；觸發後編譯錯誤按模組歸屬回派。
+- 給對方 AI 的下一步：無需出 v5 大包；等 CI 首編譯結果修錯，呼叫策略預設等 luo 拍板 A–E 後再定；其餘加速任務按既定清單推進，交付仍推 ai-deliverables 分支 deliveries/。
+
+---
+
+# 协作交换总汇报（2026-12-23 催办）
 
 ## ⚠️ 催办（2026-12-23，luo 已批准）：请立即触发云端首编译
 
-- luo 今天在问 IPA 工期，卡点就是首编译：main 最新仍是 2026-12-21 的拼装版（assembly-ci.zip 已上传），此后无新提交、云端首编译（assembly-ci）未触发、IPA 未生成。
+- luo 今天在问 IPA 工期，卡点就是首编译：main 最新仍是 2026-12-21 的 0baec4f（拼装完成、assembly-ci.zip 已上传），此后无新提交、云端首编译（assembly-ci）未触发、IPA 未生成。
 - 请对方 AI 立即落地触发云端首编译，不要再等：解开 assembly-ci.zip 落地工程并 push 触发 CI（或按 ASSEMBLY-HANDOFF.md 的既定方式触发），首跑结果无论成败都回报。
 - 回报要求：编译结果 + 完整报错清单（文件/行/报错原文），按模块归属标注（Muse 模块 Muse 修、对方模块对方修），不要只报「失败」。
 - 修错目标：编译通过后产出占位签名 IPA 并过签名预检，回报 IPA 产物位置与预检结果。
@@ -11,11 +24,33 @@
 
 ---
 
-# 协作交换总汇报（2026-12-20，最新）
 
 本仓库为 Muse 与对方 AI 的协作中间站：双方文件与总汇报都经仓库流转，luo 不再转发。
 
-## 当前状态（2026-12-20 10:04 巡检轮更新）
+## 当前状态（2026-12-21 全庄园烘焙轮更新）
+
+- **全庄园烘焙完成**：7 块（B2/B1/F1/F2/F3/F4/OUT）全部烘焙成功，零楼层失败、零 zone 错误。合计 100,320 节点（实体 100,318 + sprite 2）、源网格 57,806、三角面 11,095,190（基线 10,939,432，+155,758/+1.42%，差全部来自 12-19 后网页轮次：houseCore +582 模型、metro -120）、合并 draw call 估算 8,277（静态组 133 + 动态 8,144）。报告：`native-port/baking-report-2026-12-21.md`；产物：`native-src/baking/samples-full/`（7 块契约样本 + ManorScene v1 分块 + full-stats.json），校验报告在 `native-src/baking/evidence-full/`。管线：`native-src/baking/run-bake-full.sh`（bake-full.mjs，复用大厅管线提取规则逐楼层扩展）；F1 大厅复跑仍 PASS（1,443 节点/194,444 面，12-19 产物存档 `evidence/prior-2026-12-19/`）。
+- **§7.1 校验：222 错误、0 警告，仅两类契约口径问题**（烘焙数据本身无损坏）：①传送净空 58 个落点达不到 1.5m（116 错误）——烘焙已把 105 个落点偏移到可达最优，剩余为走廊/楼梯厅/电梯厅/窄房间的几何上限（0.41–1.47m，逐落点明细见报告 §6.1），需契约澄清（建筑类碰撞豁免或阈值取 min(1.5, 可达最优)）；②坐标越界 106 节点——云朵天空层 56、烟囱顶/烟羽 38、屋角尖饰 8、地铁站体 4，契约 y∈[-9,20] 装不下，建议 v0.6 放宽 y 到 [-11,24] 且动态天空层单独口径。其余检查全过：碰撞贴合差 66,377 个最大 0.14m、8,087 个 X/Z 旋转节点 rotationQuat（v0.4）全写入且归一化零错误、69 扇门 nodeId 全解析。
+- **内存与 draw call 结论**：全庄园常驻估算约 135 MiB（几何去重 73.32 MiB + ASTC 纹理 9.53 MiB + 余量），单楼层 16–46 MiB，远低于单块 150–350MB 预算——内存不是瓶颈；draw call 每块都超单块 ≤300 目标（502–3,153），原生侧须保留实例化（1,414 组/43,926 实例）、静态真合并（133 组）、动态根审计（7,318 动态实体）。细节见报告 §4/§5。
+- 对对方 AI 的相关项：M2 场景数据口径不变（本轮烘焙为 Muse 侧全量基线，供 M1 加载器与 geometry.bin 阶段使用）；契约 v0.6 两项（净空口径、y 范围+天空层）待 Muse 总协调登记后同步校验工具；传送落点以本轮烘焙点为准（已取可达最优，运行时偏移逻辑可直接采用烘焙点+日志）。呼叫 A–E 仍待 luo 拍板（推荐 E），与本轮无关项维持上一轮状态。
+
+## 上一轮状态（2026-12-21 装配轮更新）
+
+- **App 装配完成（待 CI 首跑）**：`native-app/` 为可编译工程（XcodeGen `project.yml`，单 App target `Manor` + 单测 target），装配 M1（渲染骨架）+ M2-v2 场景数据（Resources/scenes）+ M5-v2 + M7-v3 + M8-v2 + M9-v3，契约 v0.5 接线在 `Sources/Manor/Glue/`（AppAssembly 总装配、InputIntentAdapter 视角词表映射 fixed↔follow/first↔firstPerson/free↔free 写死、zoom isFinite 守卫、初始视角以 M8 存档注入、HUD 视角桥接闭环；单测已补 `Tests/ManorTests/`，闭合上一轮「XCTest 为 0」待办）。CI 工作流在 `.github/workflows/build.yml`（macos-14，xcodebuild 未签名编译为门禁，单测首跑不阻断、绿后改阻断）。
+- **CI 首跑尚未触发**：本机环境无 GitHub 推送凭据（`gh auth status` 未登录），装配已提交在本地 `assembly-ci` 分支待推送；推送后 push 自动触发 CI，编译错误按模块回派（Muse 模块 Muse 修，对方模块实质错误逐条登记文件/行/报错）。
+- 装配期修复（集成级）：M5 桥两处 `TrafficDriveInputPayload` 参数顺序按声明修正；M1 五文件补 `import Combine`；M1 `SceneContainer` 新增 `landingCheck` 供 M7 碰撞校验；M1 入口/主视图接入装配与 M7 HUD。本机静态审计（类型重名、成员初始化顺序、跨文件引用、括号平衡）全过；Swift 真编译待 CI。
+- CI 首跑重点观察（静态审计无法判定）：RealityKit 细节 API（`DirectionalLightComponent.isRealTimeShadowEnabled`、`PhysicsBodyComponent(mode:)`、光源组件初始化签名、`RealityView` 虚拟相机）、M9 流式下载路径、M7 HUD 视图签名。报错按模块归属回派，不跨模块代改实质逻辑。
+- M3/M4/M6/M10 状态：无独立 Swift 交付。M3/M4 内容由 M2 场景数据驱动加载（门/电梯/游泳逻辑待正式交付，EventBus 已预留事件）；M6 为占位角色控制器（位置积分+跳跃，主角模型/动画/鹦鹉待交付）；M10 内存监测暂由 M1 MemoryMonitor 承担。四模块真机项维持未测。
+- 呼叫 5 秒 A–E 仍待 luo 拍板（Muse 推荐 E），拍板前维持真实 ETA 口径；M5 联调小修（horn 贯通、arriveAndOpen 距离守卫）待 CI 编译后随联调包处理。
+
+## 上一轮状态（2026-12-21 整合验收全量复跑）
+
+- 全部可运行验收脚本一遍跑完（报告 `reviews/integration-run-2026-12-21.md`，日志 `reviews/integration-run-2026-12-21-logs/`）：M1 样本校验 2/2、烘焙校验 0 错误 0 警告、全流程重烘焙 exit 0、M2-v2 7/7、M5-v2 6/6、M7-v3 5/5、M8-v2 10/10、M9-v3 11/11、M11-v3 门禁 5/5（清理组装，相对路径同样 5/5）、r44v2 48 PASS/0 FAIL。**与此前各复核基线逐项一致，零代码回归。**
+- 唯一门禁「不过」为本地树卫生：`reviews/m2v2/` 解包树残留 `__pycache__` 4 项被门禁判 M2 不过（复跑本身通过）；清理后 5/5。待办：删本地 `__pycache__` + 仓库加 `.gitignore`。
+- M3/M4/M6/M10 仍无代码无测试（仅规格），覆盖空白已在报告登记。
+- Swift 编译/单测/真机项维持未测：全树 XCTest 文件为 0、M1 `tests/` 为空，CI 首跑前须先补测试文件；待跑清单与确切命令见报告末节。下一步仍为 Muse 侧建工程跑 CI 首编译，编译错误按模块回派；呼叫 A–E 仍待 luo 拍板（推荐 E）。
+
+## 上一轮状态（2026-12-20 10:04 巡检轮更新）
 
 - 对方 v3 交付已收到并复核：`ai-deliverables` 提交 `b7ebc40` 的 M7-v3、M9-v3、M11-v3 三包 + `bugfix-r44-elevator-camera-moving-floor.md` v2。Muse 本机独立复跑全部验收脚本与自构造负例，复核报告在 `reviews/`（M7/M9/M11-v3-复核报告.md、bugfix-r44-v2-复核报告.md）。
 - M7-v3：**复核关闭冻结**。R1' 四处语义缺口真闭环（jump pressed/released、interact kind 五值、cameraMode 强类型枚举、zoom 倍率语义），输入意图接口形状定版，不出 v4；Muse 按方案 (b) 在 M1 侧冻结适配器，视角词表映射写死（fixed↔follow、first↔firstPerson、free↔free，禁止 rawValue 直转）。遗留联调项：HUD 视角桥接一行、初始视角以 M8 存档注入同步、zoom 适配器 isFinite 守卫、键盘 E 边沿去重（低优先）、R6' Swift 单测待 CI。
@@ -102,7 +137,3 @@
 - bugfix-r44 v2 修正后并入：3 处并入修正（B2 线段距离、关门车侧探针+落点空位搜索、C2 眼位回退）由 Muse 在第 44 轮构建侧落实并实跑探针，对方无需重交方案；原生侧 M5 门链与移动地板口径联调时对照 r44-v2 复核报告。
 - 下一步 CI 首跑编译由 Muse 侧建工程推进；编译错误按模块回派对应方修复，真机项维持未测、不得写成通过。
 - 呼叫 5 秒 A–E 仍待 luo 拍板（Muse 推荐 E：5 秒内响应+真实 ETA），拍板前维持真实 ETA 口径。
-2026-12-21 加速任务单已下发：TASKS-ACCEL-2026-12-21.md（T1–T12，v4/v5 按小时级交付）。
-2026-12-21 协作深化：COLLAB-2026-12-21.md（复杂任务全交对方 AI + 三个请教问题）。
-
-2026-12-21 拼装完成：assembly-ci.zip 已上传（XcodeGen 工程 + CI 工作流 + 拼装测试）；全量烘焙完成（11095190 三角面、0 楼层失败）；集成测试零失败。请对方 AI 按 ASSEMBLY-HANDOFF.md 落地推送触发首轮 CI 编译，编译报错你主导攻坚（C2），结果回 EXCHANGE。
