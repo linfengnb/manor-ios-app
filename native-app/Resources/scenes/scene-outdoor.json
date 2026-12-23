@@ -1,0 +1,422 @@
+{
+  "sceneId": "outdoor",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "outdoor-artificial-lake",
+      "type": "water",
+      "mesh": "res://mesh/water-surface-plane",
+      "material": "res://mat/water-blue",
+      "transform": {
+        "position": [
+          0.0,
+          -0.1,
+          -21.0
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          24.0,
+          0.1,
+          14.0
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          24.0,
+          0.1,
+          14.0
+        ],
+        "isTrigger": true
+      },
+      "tags": [
+        "water-zone"
+      ]
+    },
+    {
+      "id": "outdoor-land-ground",
+      "type": "mesh",
+      "mesh": "res://mesh/ground-lawn-plane",
+      "material": "res://mat/lawn-grass",
+      "transform": {
+        "position": [
+          0.0,
+          -0.05,
+          0.0
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          110.0,
+          0.1,
+          80.0
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          110.0,
+          0.1,
+          80.0
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "floor-decor"
+      ]
+    },
+    {
+      "id": "outdoor-main-avenue-road",
+      "type": "mesh",
+      "mesh": "res://mesh/road-segment-curve",
+      "material": "res://mat/asphalt-road",
+      "transform": {
+        "position": [
+          0.0,
+          0.02,
+          24.0
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          8.0,
+          0.04,
+          28.0
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          8.0,
+          0.04,
+          28.0
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "road"
+      ]
+    },
+    {
+      "id": "outdoor-swimming-pool",
+      "type": "water",
+      "mesh": "res://mesh/water-surface-plane",
+      "material": "res://mat/water-blue",
+      "transform": {
+        "position": [
+          22.0,
+          -0.1,
+          -21.0
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          10.0,
+          0.1,
+          6.0
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          10.0,
+          0.1,
+          6.0
+        ],
+        "isTrigger": true
+      },
+      "tags": [
+        "water-zone"
+      ]
+    }
+  ],
+  "doors": [],
+  "teleportPoints": [
+    {
+      "id": "tp-avenue",
+      "sourceId": "tp-avenue",
+      "name": "主入口大道",
+      "position": [
+        0.0,
+        0.0,
+        30.0
+      ],
+      "yaw": 3.141593,
+      "floor": "OUT"
+    },
+    {
+      "id": "tp-backdoor",
+      "sourceId": "tp-backdoor",
+      "name": "主楼后门",
+      "position": [
+        0.0,
+        0.0,
+        -10.5
+      ],
+      "yaw": 0.0,
+      "floor": "OUT"
+    },
+    {
+      "id": "tp-backgarden",
+      "sourceId": "tp-backgarden",
+      "name": "后花园",
+      "position": [
+        8.0,
+        0.0,
+        -14.0
+      ],
+      "yaw": 0.0,
+      "floor": "OUT"
+    },
+    {
+      "id": "tp-dock",
+      "sourceId": "tp-dock",
+      "name": "湖边观景平台",
+      "position": [
+        0.0,
+        0.0,
+        -11.2
+      ],
+      "yaw": 0.0,
+      "floor": "OUT"
+    },
+    {
+      "id": "tp-eastgarden",
+      "sourceId": "tp-eastgarden",
+      "name": "右侧花园",
+      "position": [
+        39.5,
+        0.0,
+        30.5
+      ],
+      "yaw": -1.570796,
+      "floor": "OUT"
+    },
+    {
+      "id": "tp-english",
+      "sourceId": "tp-english",
+      "name": "英式自然花园",
+      "position": [
+        40.2,
+        0.0,
+        15.0
+      ],
+      "yaw": -1.570796,
+      "floor": "OUT"
+    },
+    {
+      "id": "tp-farroad",
+      "sourceId": "tp-farroad",
+      "name": "远端道路",
+      "position": [
+        -30.0,
+        0.0,
+        38.2
+      ],
+      "yaw": 3.141593,
+      "floor": "OUT"
+    },
+    {
+      "id": "tp-forecourt",
+      "sourceId": "tp-forecourt",
+      "name": "主楼前庭",
+      "position": [
+        6.4,
+        0.0,
+        12.0
+      ],
+      "yaw": -2.65,
+      "floor": "OUT"
+    },
+    {
+      "id": "tp-french",
+      "sourceId": "tp-french",
+      "name": "法式对称花园",
+      "position": [
+        -39.5,
+        0.0,
+        13.2
+      ],
+      "yaw": 1.570796,
+      "floor": "OUT"
+    },
+    {
+      "id": "tp-gate",
+      "sourceId": "tp-gate",
+      "name": "庄园正门入口",
+      "position": [
+        0.0,
+        0.0,
+        37.5
+      ],
+      "yaw": 3.141593,
+      "floor": "OUT"
+    },
+    {
+      "id": "tp-gazebo",
+      "sourceId": "tp-gazebo",
+      "name": "东侧空地",
+      "position": [
+        43.0,
+        0.0,
+        -20.5
+      ],
+      "yaw": -1.570796,
+      "floor": "OUT"
+    },
+    {
+      "id": "tp-guard",
+      "sourceId": "tp-guard",
+      "name": "门卫室外部",
+      "position": [
+        6.5,
+        0.0,
+        36.5
+      ],
+      "yaw": 3.141593,
+      "floor": "OUT"
+    },
+    {
+      "id": "tp-lake",
+      "sourceId": "tp-lake",
+      "name": "人工湖",
+      "position": [
+        0.0,
+        0.0,
+        -10.8
+      ],
+      "yaw": 0.0,
+      "floor": "OUT"
+    },
+    {
+      "id": "tp-lawn",
+      "sourceId": "tp-lawn",
+      "name": "大型草坪",
+      "position": [
+        -38.6,
+        0.0,
+        1.8
+      ],
+      "yaw": 1.570796,
+      "floor": "OUT"
+    },
+    {
+      "id": "tp-outlounge",
+      "sourceId": "tp-outlounge",
+      "name": "户外休闲区",
+      "position": [
+        21.5,
+        0.0,
+        -14.0
+      ],
+      "yaw": -1.570796,
+      "floor": "OUT"
+    },
+    {
+      "id": "tp-outpool",
+      "sourceId": "tp-outpool",
+      "name": "室外泳池",
+      "position": [
+        18.6,
+        0.0,
+        -21.0
+      ],
+      "yaw": 1.570796,
+      "floor": "OUT"
+    },
+    {
+      "id": "tp-outterrace",
+      "sourceId": "tp-outterrace",
+      "name": "户外露台",
+      "position": [
+        14.0,
+        0.0,
+        -11.0
+      ],
+      "yaw": 0.0,
+      "floor": "OUT"
+    },
+    {
+      "id": "tp-parking",
+      "sourceId": "tp-parking",
+      "name": "停车场",
+      "position": [
+        17.0,
+        0.0,
+        36.4
+      ],
+      "yaw": 3.141593,
+      "floor": "OUT"
+    },
+    {
+      "id": "tp-reserve",
+      "sourceId": "tp-reserve",
+      "name": "远端预留区域",
+      "position": [
+        0.0,
+        0.0,
+        -34.0
+      ],
+      "yaw": 0.0,
+      "floor": "OUT"
+    },
+    {
+      "id": "tp-steps",
+      "sourceId": "tp-steps",
+      "name": "主入口台阶",
+      "position": [
+        0.0,
+        0.0,
+        9.6
+      ],
+      "yaw": 3.141593,
+      "floor": "OUT"
+    },
+    {
+      "id": "tp-westgarden",
+      "sourceId": "tp-westgarden",
+      "name": "左侧花园",
+      "position": [
+        -39.0,
+        0.0,
+        29.5
+      ],
+      "yaw": 1.570796,
+      "floor": "OUT"
+    }
+  ],
+  "lights": [
+    {
+      "id": "outdoor-sun-directional",
+      "kind": "directional",
+      "position": [
+        20.0,
+        18.0,
+        25.0
+      ],
+      "intensity": 1.4,
+      "color": "#fff5e4"
+    }
+  ]
+}

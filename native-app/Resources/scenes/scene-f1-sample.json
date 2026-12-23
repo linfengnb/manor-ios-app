@@ -1,0 +1,571 @@
+{
+  "doors": [
+    {
+      "colliderWhenClosed": true,
+      "id": "f1-door-living",
+      "nodeId": "f1-door-01",
+      "openMode": "auto"
+    },
+    {
+      "colliderWhenClosed": true,
+      "id": "f1-door-entry",
+      "nodeId": "f1-door-02",
+      "openMode": "manual"
+    }
+  ],
+  "lights": [
+    {
+      "color": "#ffd9a0",
+      "id": "f1-light-hall-01",
+      "intensity": 1.0,
+      "kind": "point",
+      "position": [
+        0,
+        3.2,
+        3
+      ]
+    },
+    {
+      "color": "#ffe8c0",
+      "id": "f1-light-hall-02",
+      "intensity": 0.9,
+      "kind": "point",
+      "position": [
+        -5,
+        3.2,
+        -2
+      ]
+    },
+    {
+      "color": "#ffffff",
+      "id": "f1-light-sun",
+      "intensity": 1.2,
+      "kind": "directional",
+      "position": [
+        8,
+        12,
+        6
+      ]
+    },
+    {
+      "color": "#fff4e0",
+      "id": "f1-light-ambient",
+      "intensity": 0.6,
+      "kind": "ambient",
+      "position": [
+        0,
+        4,
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "collider": {
+        "isTrigger": false,
+        "kind": "box",
+        "size": [
+          20,
+          0.1,
+          12
+        ]
+      },
+      "id": "f1-floor-main",
+      "material": "res://mat/wood-oak",
+      "mesh": "res://mesh/floor-plane",
+      "tags": [
+        "floor-decor"
+      ],
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationY": 0,
+        "scale": [
+          20,
+          1,
+          12
+        ]
+      },
+      "type": "mesh"
+    },
+    {
+      "collider": {
+        "isTrigger": false,
+        "kind": "box",
+        "size": [
+          4,
+          0.05,
+          6
+        ]
+      },
+      "id": "f1-hall-carpet-01",
+      "lod": {
+        "far": "res://mesh/carpet-rect-lo",
+        "near": "res://mesh/carpet-rect-hi",
+        "switchDistance": 25
+      },
+      "material": "res://mat/carpet-red",
+      "mesh": "res://mesh/carpet-rect",
+      "tags": [
+        "floor-decor",
+        "no-plant-zone"
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.02,
+          3.5
+        ],
+        "rotationY": 0,
+        "scale": [
+          4,
+          1,
+          6
+        ]
+      },
+      "type": "mesh"
+    },
+    {
+      "collider": {
+        "isTrigger": false,
+        "kind": "box",
+        "size": [
+          3.2,
+          0.05,
+          4.5
+        ]
+      },
+      "id": "f1-hall-carpet-02",
+      "material": "res://mat/carpet-red",
+      "mesh": "res://mesh/carpet-rect",
+      "tags": [
+        "floor-decor",
+        "no-plant-zone"
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.02,
+          -3.2
+        ],
+        "rotationY": 0,
+        "scale": [
+          3.2,
+          1,
+          4.5
+        ]
+      },
+      "type": "mesh"
+    },
+    {
+      "collider": {
+        "isTrigger": false,
+        "kind": "box",
+        "size": [
+          20,
+          3.2,
+          0.24
+        ]
+      },
+      "id": "f1-wall-north",
+      "material": "res://mat/wall-plaster",
+      "mesh": "res://mesh/wall-box",
+      "tags": [],
+      "transform": {
+        "position": [
+          0,
+          1.6,
+          -6
+        ],
+        "rotationY": 0,
+        "scale": [
+          20,
+          3.2,
+          1
+        ]
+      },
+      "type": "mesh"
+    },
+    {
+      "collider": {
+        "isTrigger": false,
+        "kind": "box",
+        "size": [
+          20,
+          3.2,
+          0.24
+        ]
+      },
+      "id": "f1-wall-south",
+      "material": "res://mat/wall-plaster",
+      "mesh": "res://mesh/wall-box",
+      "tags": [],
+      "transform": {
+        "position": [
+          0,
+          1.6,
+          6
+        ],
+        "rotationY": 0,
+        "scale": [
+          20,
+          3.2,
+          1
+        ]
+      },
+      "type": "mesh"
+    },
+    {
+      "collider": {
+        "isTrigger": false,
+        "kind": "box",
+        "size": [
+          12,
+          3.2,
+          0.24
+        ]
+      },
+      "id": "f1-wall-west",
+      "material": "res://mat/wall-plaster",
+      "mesh": "res://mesh/wall-box",
+      "tags": [],
+      "transform": {
+        "position": [
+          -10,
+          1.6,
+          0
+        ],
+        "rotationY": 1.5708,
+        "scale": [
+          12,
+          3.2,
+          1
+        ]
+      },
+      "type": "mesh"
+    },
+    {
+      "collider": {
+        "isTrigger": false,
+        "kind": "box",
+        "size": [
+          12,
+          3.2,
+          0.24
+        ]
+      },
+      "id": "f1-wall-east",
+      "material": "res://mat/wall-plaster",
+      "mesh": "res://mesh/wall-box",
+      "tags": [],
+      "transform": {
+        "position": [
+          10,
+          1.6,
+          0
+        ],
+        "rotationY": 1.5708,
+        "scale": [
+          12,
+          3.2,
+          1
+        ]
+      },
+      "type": "mesh"
+    },
+    {
+      "collider": {
+        "isTrigger": false,
+        "kind": "box",
+        "size": [
+          0.9,
+          2.1,
+          0.08
+        ]
+      },
+      "id": "f1-door-01",
+      "material": "res://mat/wood-oak",
+      "mesh": "res://mesh/door-box",
+      "tags": [],
+      "transform": {
+        "position": [
+          3.2,
+          1.05,
+          -6
+        ],
+        "rotationY": 0,
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "type": "door"
+    },
+    {
+      "collider": {
+        "isTrigger": false,
+        "kind": "box",
+        "size": [
+          0.9,
+          2.1,
+          0.08
+        ]
+      },
+      "id": "f1-door-02",
+      "material": "res://mat/wood-oak",
+      "mesh": "res://mesh/door-box",
+      "tags": [],
+      "transform": {
+        "position": [
+          -4.5,
+          1.05,
+          6
+        ],
+        "rotationY": 0,
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "type": "door"
+    },
+    {
+      "collider": {
+        "isTrigger": false,
+        "kind": "box",
+        "size": [
+          0.95,
+          0.8,
+          2.2
+        ]
+      },
+      "id": "f1-hall-sofa-01",
+      "material": "res://mat/leather-dark",
+      "mesh": "res://mesh/sofa-box",
+      "tags": [],
+      "transform": {
+        "position": [
+          -6.5,
+          0.4,
+          2.5
+        ],
+        "rotationY": 1.5708,
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "type": "mesh"
+    },
+    {
+      "collider": {
+        "isTrigger": false,
+        "kind": "box",
+        "size": [
+          1.2,
+          0.75,
+          0.7
+        ]
+      },
+      "id": "f1-hall-table-01",
+      "material": "res://mat/marble-white",
+      "mesh": "res://mesh/table-box",
+      "tags": [],
+      "transform": {
+        "position": [
+          -5.2,
+          0.38,
+          2.5
+        ],
+        "rotationY": 0,
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "type": "mesh"
+    },
+    {
+      "collider": {
+        "isTrigger": false,
+        "kind": "capsule",
+        "size": [
+          0.7,
+          3.2,
+          0.7
+        ]
+      },
+      "id": "f1-hall-column-01",
+      "material": "res://mat/marble-white",
+      "mesh": "res://mesh/column-cylinder",
+      "tags": [],
+      "transform": {
+        "position": [
+          6,
+          1.6,
+          -3
+        ],
+        "rotationY": 0,
+        "scale": [
+          0.7,
+          3.2,
+          0.7
+        ]
+      },
+      "type": "mesh"
+    },
+    {
+      "collider": {
+        "isTrigger": false,
+        "kind": "capsule",
+        "size": [
+          0.7,
+          3.2,
+          0.7
+        ]
+      },
+      "id": "f1-hall-column-02",
+      "material": "res://mat/marble-white",
+      "mesh": "res://mesh/column-cylinder",
+      "tags": [],
+      "transform": {
+        "position": [
+          6,
+          1.6,
+          3
+        ],
+        "rotationY": 0,
+        "scale": [
+          0.7,
+          3.2,
+          0.7
+        ]
+      },
+      "type": "mesh"
+    },
+    {
+      "collider": {
+        "isTrigger": false,
+        "kind": "box",
+        "size": [
+          2.4,
+          0.18,
+          0.3
+        ]
+      },
+      "id": "f1-stair-01",
+      "material": "res://mat/wood-oak",
+      "mesh": "res://mesh/stair-step",
+      "tags": [],
+      "transform": {
+        "position": [
+          8.2,
+          0.09,
+          -1.2
+        ],
+        "rotationY": 0,
+        "scale": [
+          2.4,
+          1,
+          1
+        ]
+      },
+      "type": "mesh"
+    },
+    {
+      "id": "f1-hall-group-decor",
+      "tags": [
+        "no-plant-zone"
+      ],
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationY": 0,
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "type": "group"
+    },
+    {
+      "collider": {
+        "isTrigger": true,
+        "kind": "box",
+        "size": [
+          8,
+          0.2,
+          5
+        ]
+      },
+      "id": "f1-pool-water-01",
+      "material": "res://mat/water-blue",
+      "mesh": "res://mesh/water-plane",
+      "tags": [
+        "water-zone"
+      ],
+      "transform": {
+        "position": [
+          0,
+          -8.2,
+          28
+        ],
+        "rotationY": 0,
+        "scale": [
+          8,
+          1,
+          5
+        ]
+      },
+      "type": "water"
+    }
+  ],
+  "sceneId": "f1-sample",
+  "teleportPoints": [
+    {
+      "floor": "F1",
+      "id": "tp-f1-hall",
+      "name": "一层大厅",
+      "position": [
+        0,
+        0,
+        3.8
+      ],
+      "yaw": 0
+    },
+    {
+      "floor": "F1",
+      "id": "tp-f1-living",
+      "name": "一层客厅",
+      "position": [
+        -5,
+        0,
+        -1
+      ],
+      "yaw": 1.5708
+    },
+    {
+      "floor": "F1",
+      "id": "tp-f1-stair",
+      "name": "一层楼梯口",
+      "position": [
+        7.2,
+        0,
+        0.8
+      ],
+      "yaw": -1.5708
+    }
+  ],
+  "version": 1
+}

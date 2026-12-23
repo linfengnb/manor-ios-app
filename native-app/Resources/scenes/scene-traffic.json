@@ -1,0 +1,288 @@
+{
+  "sceneId": "traffic",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "traffic-metro-head-01",
+      "type": "mesh",
+      "mesh": "res://mesh/metro-head-hi",
+      "material": "res://mat/metro-silver-blue",
+      "transform": {
+        "position": [
+          40.2,
+          -5.6,
+          6.0
+        ],
+        "rotationY": 1.5708,
+        "rotationQuat": [
+          0.0,
+          0.707108,
+          0.0,
+          0.707105
+        ],
+        "scale": [
+          9.6,
+          2.8,
+          2.6
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          9.6,
+          2.8,
+          2.6
+        ],
+        "isTrigger": false
+      },
+      "lod": {
+        "near": "res://mesh/metro-head-hi",
+        "far": "res://mesh/metro-head-lo",
+        "switchDistance": 35.0
+      },
+      "tags": [
+        "metro-car"
+      ]
+    },
+    {
+      "id": "traffic-metro-outer-ring",
+      "type": "rail",
+      "mesh": "res://mesh/rail-track-segment",
+      "material": "res://mat/rail-steel",
+      "transform": {
+        "position": [
+          36.6,
+          -7.0,
+          6.0
+        ],
+        "rotationY": 1.5708,
+        "rotationQuat": [
+          0.0,
+          0.707108,
+          0.0,
+          0.707105
+        ],
+        "scale": [
+          48.0,
+          0.12,
+          2.6
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          48.0,
+          0.12,
+          2.6
+        ],
+        "isTrigger": false
+      },
+      "lod": {
+        "near": "res://mesh/rail-track-segment",
+        "far": "res://mesh/rail-track-segment-lo",
+        "switchDistance": 35.0
+      },
+      "tags": [
+        "rail-metro"
+      ]
+    },
+    {
+      "id": "traffic-rail-loop-elevated",
+      "type": "rail",
+      "mesh": "res://mesh/rail-track-segment",
+      "material": "res://mat/rail-steel",
+      "transform": {
+        "position": [
+          0.0,
+          0.55,
+          -28.1
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          60.0,
+          0.12,
+          1.6
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          60.0,
+          0.12,
+          1.6
+        ],
+        "isTrigger": false
+      },
+      "lod": {
+        "near": "res://mesh/rail-track-segment",
+        "far": "res://mesh/rail-track-segment-lo",
+        "switchDistance": 35.0
+      },
+      "tags": [
+        "rail-train"
+      ]
+    },
+    {
+      "id": "traffic-stn-rail-gate",
+      "type": "mesh",
+      "mesh": "res://mesh/station-platform-slab",
+      "material": "res://mat/asphalt-road",
+      "transform": {
+        "position": [
+          -17.5,
+          0.56,
+          30.6
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          16.0,
+          0.1,
+          4.0
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          16.0,
+          0.1,
+          4.0
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "station",
+        "station-train"
+      ]
+    },
+    {
+      "id": "traffic-train-loco-01",
+      "type": "mesh",
+      "mesh": "res://mesh/train-loco-hi",
+      "material": "res://mat/train-black-green-gold",
+      "transform": {
+        "position": [
+          -17.5,
+          1.61,
+          27.0
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          8.5,
+          2.2,
+          2.4
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          8.5,
+          2.2,
+          2.4
+        ],
+        "isTrigger": false
+      },
+      "lod": {
+        "near": "res://mesh/train-loco-hi",
+        "far": "res://mesh/train-loco-lo",
+        "switchDistance": 35.0
+      },
+      "tags": [
+        "train-car"
+      ]
+    }
+  ],
+  "doors": [],
+  "teleportPoints": [
+    {
+      "id": "tp-metro-english",
+      "sourceId": "tp-metroEnglish",
+      "name": "地铁英式花园站",
+      "position": [
+        36.6,
+        -7.0,
+        6.0
+      ],
+      "yaw": -1.570796,
+      "floor": "B2"
+    },
+    {
+      "id": "tp-metro-hub",
+      "sourceId": "tp-metroHub",
+      "name": "地铁B2总站",
+      "position": [
+        0.0,
+        -7.0,
+        14.4
+      ],
+      "yaw": 3.141593,
+      "floor": "B2"
+    },
+    {
+      "id": "tp-metro-lake",
+      "sourceId": "tp-metroLake",
+      "name": "地铁人工湖站",
+      "position": [
+        -36.6,
+        -7.0,
+        -16.0
+      ],
+      "yaw": 1.570796,
+      "floor": "B2"
+    },
+    {
+      "id": "tp-rail-back",
+      "sourceId": "tp-railBack",
+      "name": "小火车后花园站",
+      "position": [
+        0.0,
+        0.61,
+        -28.1
+      ],
+      "yaw": 0.0,
+      "floor": "OUT"
+    },
+    {
+      "id": "tp-rail-english",
+      "sourceId": "tp-railEnglish",
+      "name": "小火车英式花园站",
+      "position": [
+        38.1,
+        0.61,
+        10.0
+      ],
+      "yaw": -1.570796,
+      "floor": "OUT"
+    },
+    {
+      "id": "tp-rail-gate",
+      "sourceId": "tp-railGate",
+      "name": "小火车正门站",
+      "position": [
+        -17.5,
+        0.61,
+        30.6
+      ],
+      "yaw": 3.141593,
+      "floor": "OUT"
+    }
+  ],
+  "lights": []
+}

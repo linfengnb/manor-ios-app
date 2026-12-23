@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "0.5",
+  "panelLabels": {
+    "command": "指挥",
+    "mood": "心情",
+    "settings": "设置"
+  },
+  "popupAlignment": "topEdge",
+  "optionBarBottomAligned": false,
+  "cameraModes": [
+    {"id": "first", "label": "第一人称"},
+    {"id": "fixed", "label": "第三人称"},
+    {"id": "free", "label": "自由视角"}
+  ],
+  "settingsDefaults": {
+    "powerSave30Fps": false,
+    "masterVolume": 0.8,
+    "lookSensitivity": 0.5
+  },
+  "elevatorProximityPanel": {
+    "triggerRadiusMeters": 2.4,
+    "dismissRadiusMeters": 3.4,
+    "hasDoorCallButton": true,
+    "popupAlignment": "topEdge"
+  },
+  "teleportGroupOrder": ["f1", "f2f3", "f4", "b1", "b2", "transport", "outdoor"],
+  "teleportGroupLabels": {
+    "f1": "地上一层",
+    "f2f3": "地上二三层",
+    "f4": "地上四层",
+    "b1": "地下一层",
+    "b2": "地下二层",
+    "transport": "交通站台",
+    "outdoor": "室外"
+  },
+  "channelsStatus": "待Muse下发正式频道表（当前仅占位单频道）",
+  "channels": [
+    {"id": "ch-placeholder-01", "name": "待下发频道占位"}
+  ],
+  "joystickSizeTier": "large",
+  "joystickRadiusPt": {"iphone": 64, "ipad": 80},
+  "joystickDeadzone": 0.12,
+  "joystickForwardSign": "positiveYForward"
+}

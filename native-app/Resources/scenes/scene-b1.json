@@ -1,0 +1,1401 @@
+{
+  "sceneId": "b1",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "b1-backstage-door-node",
+      "type": "door",
+      "mesh": "res://mesh/door-leaf-std",
+      "material": "res://mat/door-wood-oak",
+      "transform": {
+        "position": [
+          12.2,
+          -2.35,
+          -1.5
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.3,
+          0.12
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          1.1,
+          2.3,
+          0.12
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "door",
+        "no-plant-zone",
+        "room-backstage"
+      ]
+    },
+    {
+      "id": "b1-backstage-floor",
+      "type": "mesh",
+      "mesh": "res://mesh/floor-slab",
+      "material": "res://mat/floor-b1-backstage",
+      "transform": {
+        "position": [
+          12.2,
+          -3.55,
+          -4.75
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          5.6,
+          0.1,
+          6.5
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          5.6,
+          0.1,
+          6.5
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "floor-decor",
+        "no-plant-zone",
+        "room-backstage",
+        "kind-utility"
+      ]
+    },
+    {
+      "id": "b1-bath-b-door-node",
+      "type": "door",
+      "mesh": "res://mesh/door-leaf-std",
+      "material": "res://mat/door-wood-oak",
+      "transform": {
+        "position": [
+          -13.7,
+          -2.35,
+          -1.5
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.3,
+          0.12
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          1.1,
+          2.3,
+          0.12
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "door",
+        "no-plant-zone",
+        "room-bath-b"
+      ]
+    },
+    {
+      "id": "b1-bath-b-floor",
+      "type": "mesh",
+      "mesh": "res://mesh/floor-slab",
+      "material": "res://mat/floor-b1-bath-b",
+      "transform": {
+        "position": [
+          -13.75,
+          -3.55,
+          -4.75
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          3.5,
+          0.1,
+          6.5
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          3.5,
+          0.1,
+          6.5
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "floor-decor",
+        "no-plant-zone",
+        "room-bath-b",
+        "kind-bath"
+      ]
+    },
+    {
+      "id": "b1-collection-door-node",
+      "type": "door",
+      "mesh": "res://mesh/door-leaf-std",
+      "material": "res://mat/door-wood-oak",
+      "transform": {
+        "position": [
+          10.5,
+          -2.35,
+          1.5
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.3,
+          0.12
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          1.1,
+          2.3,
+          0.12
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "door",
+        "no-plant-zone",
+        "room-collection"
+      ]
+    },
+    {
+      "id": "b1-collection-floor",
+      "type": "mesh",
+      "mesh": "res://mesh/floor-slab",
+      "material": "res://mat/floor-b1-collection",
+      "transform": {
+        "position": [
+          10.5,
+          -3.55,
+          4.75
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          9.0,
+          0.1,
+          6.5
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          9.0,
+          0.1,
+          6.5
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "floor-decor",
+        "no-plant-zone",
+        "room-collection",
+        "kind-collection"
+      ]
+    },
+    {
+      "id": "b1-ducts-door-node",
+      "type": "door",
+      "mesh": "res://mesh/door-leaf-std",
+      "material": "res://mat/door-wood-oak",
+      "transform": {
+        "position": [
+          17.0,
+          -2.35,
+          -1.5
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.3,
+          0.12
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          1.1,
+          2.3,
+          0.12
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "door",
+        "no-plant-zone",
+        "room-ducts"
+      ]
+    },
+    {
+      "id": "b1-ducts-floor",
+      "type": "mesh",
+      "mesh": "res://mesh/floor-slab",
+      "material": "res://mat/floor-b1-ducts",
+      "transform": {
+        "position": [
+          17.0,
+          -3.55,
+          -4.75
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          4.0,
+          0.1,
+          6.5
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          4.0,
+          0.1,
+          6.5
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "floor-decor",
+        "no-plant-zone",
+        "room-ducts",
+        "kind-utility"
+      ]
+    },
+    {
+      "id": "b1-elev-hall-b-floor",
+      "type": "mesh",
+      "mesh": "res://mesh/floor-slab",
+      "material": "res://mat/floor-b1-elev-hall-b",
+      "transform": {
+        "position": [
+          7.7,
+          -3.55,
+          -4.75
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          3.4,
+          0.1,
+          6.5
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          3.4,
+          0.1,
+          6.5
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "floor-decor",
+        "no-plant-zone",
+        "room-elev-hall-b",
+        "kind-elevatorHall"
+      ]
+    },
+    {
+      "id": "b1-elev-hall-wb-floor",
+      "type": "mesh",
+      "mesh": "res://mesh/floor-slab",
+      "material": "res://mat/floor-b1-elev-hall-wb",
+      "transform": {
+        "position": [
+          -7.7,
+          -3.55,
+          -4.75
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          3.4,
+          0.1,
+          6.5
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          3.4,
+          0.1,
+          6.5
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "floor-decor",
+        "no-plant-zone",
+        "room-elev-hall-wb",
+        "kind-elevatorHall"
+      ]
+    },
+    {
+      "id": "b1-lounge-b-floor",
+      "type": "mesh",
+      "mesh": "res://mesh/floor-slab",
+      "material": "res://mat/floor-b1-lounge-b",
+      "transform": {
+        "position": [
+          0.0,
+          -3.55,
+          0.0
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          12.0,
+          0.1,
+          16.0
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          12.0,
+          0.1,
+          16.0
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "floor-decor",
+        "no-plant-zone",
+        "room-lounge-b",
+        "kind-lounge"
+      ]
+    },
+    {
+      "id": "b1-media-storage-door-node",
+      "type": "door",
+      "mesh": "res://mesh/door-leaf-std",
+      "material": "res://mat/door-wood-oak",
+      "transform": {
+        "position": [
+          20.5,
+          -2.35,
+          1.5
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.3,
+          0.12
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          1.1,
+          2.3,
+          0.12
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "door",
+        "no-plant-zone",
+        "room-media-storage"
+      ]
+    },
+    {
+      "id": "b1-media-storage-floor",
+      "type": "mesh",
+      "mesh": "res://mesh/floor-slab",
+      "material": "res://mat/floor-b1-media-storage",
+      "transform": {
+        "position": [
+          20.5,
+          -3.55,
+          4.75
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          11.0,
+          0.1,
+          6.5
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          11.0,
+          0.1,
+          6.5
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "floor-decor",
+        "no-plant-zone",
+        "room-media-storage",
+        "kind-mediaStorage"
+      ]
+    },
+    {
+      "id": "b1-pool-door-node",
+      "type": "door",
+      "mesh": "res://mesh/door-leaf-std",
+      "material": "res://mat/door-wood-oak",
+      "transform": {
+        "position": [
+          -19.5,
+          -2.35,
+          1.5
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.3,
+          0.12
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          1.1,
+          2.3,
+          0.12
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "door",
+        "no-plant-zone",
+        "room-pool"
+      ]
+    },
+    {
+      "id": "b1-pool-floor",
+      "type": "mesh",
+      "mesh": "res://mesh/floor-slab",
+      "material": "res://mat/floor-b1-pool",
+      "transform": {
+        "position": [
+          -19.5,
+          -3.55,
+          4.75
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          13.0,
+          0.1,
+          6.5
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          13.0,
+          0.1,
+          6.5
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "floor-decor",
+        "no-plant-zone",
+        "room-pool",
+        "kind-pool"
+      ]
+    },
+    {
+      "id": "b1-sauna-door-node",
+      "type": "door",
+      "mesh": "res://mesh/door-leaf-std",
+      "material": "res://mat/door-wood-oak",
+      "transform": {
+        "position": [
+          -9.5,
+          -2.35,
+          1.5
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.3,
+          0.12
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          1.1,
+          2.3,
+          0.12
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "door",
+        "no-plant-zone",
+        "room-sauna"
+      ]
+    },
+    {
+      "id": "b1-sauna-floor",
+      "type": "mesh",
+      "mesh": "res://mesh/floor-slab",
+      "material": "res://mat/floor-b1-sauna",
+      "transform": {
+        "position": [
+          -9.5,
+          -3.55,
+          4.75
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          7.0,
+          0.1,
+          6.5
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          7.0,
+          0.1,
+          6.5
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "floor-decor",
+        "no-plant-zone",
+        "room-sauna",
+        "kind-sauna"
+      ]
+    },
+    {
+      "id": "b1-stair-eb-door-node",
+      "type": "door",
+      "mesh": "res://mesh/door-leaf-std",
+      "material": "res://mat/door-wood-oak",
+      "transform": {
+        "position": [
+          22.5,
+          -2.35,
+          -1.5
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.3,
+          0.12
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          1.1,
+          2.3,
+          0.12
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "door",
+        "no-plant-zone",
+        "room-stair-eb"
+      ]
+    },
+    {
+      "id": "b1-stair-eb-floor",
+      "type": "mesh",
+      "mesh": "res://mesh/floor-slab",
+      "material": "res://mat/floor-b1-stair-eb",
+      "transform": {
+        "position": [
+          22.5,
+          -3.55,
+          -4.75
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          7.0,
+          0.1,
+          6.5
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          7.0,
+          0.1,
+          6.5
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "floor-decor",
+        "no-plant-zone",
+        "room-stair-eb",
+        "kind-stair"
+      ]
+    },
+    {
+      "id": "b1-stair-wb-door-node",
+      "type": "door",
+      "mesh": "res://mesh/door-leaf-std",
+      "material": "res://mat/door-wood-oak",
+      "transform": {
+        "position": [
+          -22.5,
+          -2.35,
+          -1.5
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.3,
+          0.12
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          1.1,
+          2.3,
+          0.12
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "door",
+        "no-plant-zone",
+        "room-stair-wb"
+      ]
+    },
+    {
+      "id": "b1-stair-wb-floor",
+      "type": "mesh",
+      "mesh": "res://mesh/floor-slab",
+      "material": "res://mat/floor-b1-stair-wb",
+      "transform": {
+        "position": [
+          -22.5,
+          -3.55,
+          -4.75
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          7.0,
+          0.1,
+          6.5
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          7.0,
+          0.1,
+          6.5
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "floor-decor",
+        "no-plant-zone",
+        "room-stair-wb",
+        "kind-stair"
+      ]
+    },
+    {
+      "id": "b1-storage-b-door-node",
+      "type": "door",
+      "mesh": "res://mesh/door-leaf-std",
+      "material": "res://mat/door-wood-oak",
+      "transform": {
+        "position": [
+          -17.2,
+          -2.35,
+          -1.5
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.3,
+          0.12
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          1.1,
+          2.3,
+          0.12
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "door",
+        "no-plant-zone",
+        "room-storage-b"
+      ]
+    },
+    {
+      "id": "b1-storage-b-floor",
+      "type": "mesh",
+      "mesh": "res://mesh/floor-slab",
+      "material": "res://mat/floor-b1-storage-b",
+      "transform": {
+        "position": [
+          -17.25,
+          -3.55,
+          -4.75
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          3.5,
+          0.1,
+          6.5
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          3.5,
+          0.1,
+          6.5
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "floor-decor",
+        "no-plant-zone",
+        "room-storage-b",
+        "kind-storage"
+      ]
+    },
+    {
+      "id": "b1-utility-b-door-node",
+      "type": "door",
+      "mesh": "res://mesh/door-leaf-std",
+      "material": "res://mat/door-wood-oak",
+      "transform": {
+        "position": [
+          -10.7,
+          -2.35,
+          -1.5
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.3,
+          0.12
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          1.1,
+          2.3,
+          0.12
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "door",
+        "no-plant-zone",
+        "room-utility-b"
+      ]
+    },
+    {
+      "id": "b1-utility-b-floor",
+      "type": "mesh",
+      "mesh": "res://mesh/floor-slab",
+      "material": "res://mat/floor-b1-utility-b",
+      "transform": {
+        "position": [
+          -10.7,
+          -3.55,
+          -4.75
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          2.6,
+          0.1,
+          6.5
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          2.6,
+          0.1,
+          6.5
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "floor-decor",
+        "no-plant-zone",
+        "room-utility-b",
+        "kind-utility"
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "id": "b1-door-backstage",
+      "nodeId": "b1-backstage-door-node",
+      "openMode": "auto",
+      "colliderWhenClosed": true
+    },
+    {
+      "id": "b1-door-bath-b",
+      "nodeId": "b1-bath-b-door-node",
+      "openMode": "auto",
+      "colliderWhenClosed": true
+    },
+    {
+      "id": "b1-door-collection",
+      "nodeId": "b1-collection-door-node",
+      "openMode": "auto",
+      "colliderWhenClosed": true
+    },
+    {
+      "id": "b1-door-ducts",
+      "nodeId": "b1-ducts-door-node",
+      "openMode": "auto",
+      "colliderWhenClosed": true
+    },
+    {
+      "id": "b1-door-media-storage",
+      "nodeId": "b1-media-storage-door-node",
+      "openMode": "auto",
+      "colliderWhenClosed": true
+    },
+    {
+      "id": "b1-door-pool",
+      "nodeId": "b1-pool-door-node",
+      "openMode": "auto",
+      "colliderWhenClosed": true
+    },
+    {
+      "id": "b1-door-sauna",
+      "nodeId": "b1-sauna-door-node",
+      "openMode": "auto",
+      "colliderWhenClosed": true
+    },
+    {
+      "id": "b1-door-stair-eb",
+      "nodeId": "b1-stair-eb-door-node",
+      "openMode": "auto",
+      "colliderWhenClosed": true
+    },
+    {
+      "id": "b1-door-stair-wb",
+      "nodeId": "b1-stair-wb-door-node",
+      "openMode": "auto",
+      "colliderWhenClosed": true
+    },
+    {
+      "id": "b1-door-storage-b",
+      "nodeId": "b1-storage-b-door-node",
+      "openMode": "auto",
+      "colliderWhenClosed": true
+    },
+    {
+      "id": "b1-door-utility-b",
+      "nodeId": "b1-utility-b-door-node",
+      "openMode": "auto",
+      "colliderWhenClosed": true
+    }
+  ],
+  "teleportPoints": [
+    {
+      "id": "tp-backstage",
+      "sourceId": "tp-backstage",
+      "name": "后勤区域",
+      "position": [
+        12.2,
+        -3.5,
+        -2.8
+      ],
+      "yaw": 3.141593,
+      "floor": "B1"
+    },
+    {
+      "id": "tp-bath-b",
+      "sourceId": "tp-bathB",
+      "name": "地下卫生间",
+      "position": [
+        -13.75,
+        -3.5,
+        -2.8
+      ],
+      "yaw": 3.141593,
+      "floor": "B1"
+    },
+    {
+      "id": "tp-collection",
+      "sourceId": "tp-collection",
+      "name": "收藏展示室",
+      "position": [
+        10.5,
+        -3.5,
+        2.8
+      ],
+      "yaw": 0.0,
+      "floor": "B1"
+    },
+    {
+      "id": "tp-corridor-b",
+      "sourceId": "tp-corridorB",
+      "name": "地下层走廊",
+      "position": [
+        -16.0,
+        -3.5,
+        0.0
+      ],
+      "yaw": 1.570796,
+      "floor": "B1"
+    },
+    {
+      "id": "tp-ducts",
+      "sourceId": "tp-ducts",
+      "name": "通风管线检修区",
+      "position": [
+        17.0,
+        -3.5,
+        -2.8
+      ],
+      "yaw": 3.141593,
+      "floor": "B1"
+    },
+    {
+      "id": "tp-elev-hall-b",
+      "sourceId": "tp-elevHallB",
+      "name": "东电梯厅·地下",
+      "position": [
+        7.35,
+        -3.5,
+        -1.0
+      ],
+      "yaw": 3.048529,
+      "floor": "B1"
+    },
+    {
+      "id": "tp-elev-hall-wb",
+      "sourceId": "tp-elevHallWB",
+      "name": "西电梯厅·地下",
+      "position": [
+        -7.35,
+        -3.5,
+        -1.0
+      ],
+      "yaw": -3.048529,
+      "floor": "B1"
+    },
+    {
+      "id": "tp-lounge-b",
+      "sourceId": "tp-loungeB",
+      "name": "地下休闲区",
+      "position": [
+        2.8,
+        -3.5,
+        3.4
+      ],
+      "yaw": -2.452668,
+      "floor": "B1"
+    },
+    {
+      "id": "tp-media-storage",
+      "sourceId": "tp-mediaStorage",
+      "name": "影音储藏室",
+      "position": [
+        20.5,
+        -3.5,
+        2.8
+      ],
+      "yaw": 0.0,
+      "floor": "B1"
+    },
+    {
+      "id": "tp-pool",
+      "sourceId": "tp-pool",
+      "name": "室内泳池",
+      "position": [
+        -15.5,
+        -3.5,
+        2.6
+      ],
+      "yaw": -1.077601,
+      "floor": "B1"
+    },
+    {
+      "id": "tp-sauna",
+      "sourceId": "tp-sauna",
+      "name": "桑拿区",
+      "position": [
+        -9.5,
+        -3.5,
+        2.8
+      ],
+      "yaw": 0.0,
+      "floor": "B1"
+    },
+    {
+      "id": "tp-stair-eb",
+      "sourceId": "tp-stairEB",
+      "name": "东翼楼梯厅·地下",
+      "position": [
+        22.5,
+        -3.5,
+        -1.85
+      ],
+      "yaw": 3.141593,
+      "floor": "B1"
+    },
+    {
+      "id": "tp-stair-wb",
+      "sourceId": "tp-stairWB",
+      "name": "西翼楼梯厅·地下",
+      "position": [
+        -22.5,
+        -3.5,
+        -1.85
+      ],
+      "yaw": 3.141593,
+      "floor": "B1"
+    },
+    {
+      "id": "tp-storage-b",
+      "sourceId": "tp-storageB",
+      "name": "地下储藏室",
+      "position": [
+        -17.25,
+        -3.5,
+        -2.8
+      ],
+      "yaw": 3.141593,
+      "floor": "B1"
+    },
+    {
+      "id": "tp-utility-b",
+      "sourceId": "tp-utilityB",
+      "name": "地下设备间",
+      "position": [
+        -10.7,
+        -3.5,
+        -2.8
+      ],
+      "yaw": 3.141593,
+      "floor": "B1"
+    }
+  ],
+  "lights": [
+    {
+      "id": "b1-light-backstage",
+      "kind": "point",
+      "position": [
+        12.2,
+        -0.3,
+        -4.75
+      ],
+      "intensity": 1.0,
+      "color": "#ffd9a0"
+    },
+    {
+      "id": "b1-light-bath-b",
+      "kind": "point",
+      "position": [
+        -13.75,
+        -0.3,
+        -4.75
+      ],
+      "intensity": 1.0,
+      "color": "#ffd9a0"
+    },
+    {
+      "id": "b1-light-collection",
+      "kind": "point",
+      "position": [
+        10.5,
+        -0.3,
+        4.75
+      ],
+      "intensity": 1.0,
+      "color": "#ffd9a0"
+    },
+    {
+      "id": "b1-light-ducts",
+      "kind": "point",
+      "position": [
+        17.0,
+        -0.3,
+        -4.75
+      ],
+      "intensity": 1.0,
+      "color": "#ffd9a0"
+    },
+    {
+      "id": "b1-light-elev-hall-b",
+      "kind": "point",
+      "position": [
+        7.7,
+        -0.3,
+        -4.75
+      ],
+      "intensity": 1.0,
+      "color": "#ffd9a0"
+    },
+    {
+      "id": "b1-light-elev-hall-wb",
+      "kind": "point",
+      "position": [
+        -7.7,
+        -0.3,
+        -4.75
+      ],
+      "intensity": 1.0,
+      "color": "#ffd9a0"
+    },
+    {
+      "id": "b1-light-lounge-b",
+      "kind": "point",
+      "position": [
+        0.0,
+        -0.3,
+        0.0
+      ],
+      "intensity": 1.0,
+      "color": "#ffd9a0"
+    },
+    {
+      "id": "b1-light-media-storage",
+      "kind": "point",
+      "position": [
+        20.5,
+        -0.3,
+        4.75
+      ],
+      "intensity": 1.0,
+      "color": "#ffd9a0"
+    },
+    {
+      "id": "b1-light-pool",
+      "kind": "point",
+      "position": [
+        -19.5,
+        -0.3,
+        4.75
+      ],
+      "intensity": 1.0,
+      "color": "#ffd9a0"
+    },
+    {
+      "id": "b1-light-sauna",
+      "kind": "point",
+      "position": [
+        -9.5,
+        -0.3,
+        4.75
+      ],
+      "intensity": 1.0,
+      "color": "#ffd9a0"
+    },
+    {
+      "id": "b1-light-stair-eb",
+      "kind": "point",
+      "position": [
+        22.5,
+        -0.3,
+        -4.75
+      ],
+      "intensity": 1.0,
+      "color": "#ffd9a0"
+    },
+    {
+      "id": "b1-light-stair-wb",
+      "kind": "point",
+      "position": [
+        -22.5,
+        -0.3,
+        -4.75
+      ],
+      "intensity": 1.0,
+      "color": "#ffd9a0"
+    },
+    {
+      "id": "b1-light-storage-b",
+      "kind": "point",
+      "position": [
+        -17.25,
+        -0.3,
+        -4.75
+      ],
+      "intensity": 1.0,
+      "color": "#ffd9a0"
+    },
+    {
+      "id": "b1-light-utility-b",
+      "kind": "point",
+      "position": [
+        -10.7,
+        -0.3,
+        -4.75
+      ],
+      "intensity": 1.0,
+      "color": "#ffd9a0"
+    }
+  ]
+}

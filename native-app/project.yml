@@ -1,0 +1,86 @@
+name: Manor
+options:
+  bundleIdPrefix: com.luo
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "15.0"
+  generateEmptyDirectories: true
+  groupSortPosition: top
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_BITCODE: NO
+    SWIFT_STRICT_CONCURRENCY: minimal
+
+targets:
+  Manor:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: Sources/Manor
+        excludes:
+          - "**/*.md"
+          - "M1/Info.plist"
+          - "M1/Manor.entitlements"
+    resources:
+      - path: Resources/scenes
+        type: folder
+      - path: Resources/station-data.json
+      - path: Resources/ui-panel.json
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.luo.manor
+        PRODUCT_NAME: Manor
+        INFOPLIST_FILE: Sources/Manor/M1/Info.plist
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_EMIT_LOC_STRINGS: YES
+        ENABLE_PREVIEWS: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+      configs:
+        Debug:
+          SWIFT_OPTIMIZATION_LEVEL: "-Onone"
+          DEBUG_INFORMATION_FORMAT: dwarf
+          ENABLE_TESTABILITY: YES
+        Release:
+          SWIFT_OPTIMIZATION_LEVEL: "-O"
+          DEBUG_INFORMATION_FORMAT: dwarf-with-dsym
+          VALIDATE_PRODUCT: YES
+    entitlements:
+      path: Sources/Manor/M1/Manor.entitlements
+      properties:
+        com.apple.developer.kernel.increased-memory-limit: true
+
+  ManorTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: Tests/ManorTests
+    dependencies:
+      - target: Manor
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.luo.manor.tests
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  Manor:
+    build:
+      targets:
+        Manor: all
+        ManorTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - ManorTests
+    archive:
+      config: Release

@@ -1,0 +1,839 @@
+{
+  "pack": "manor-metro-station-pack",
+  "version": "1.0",
+  "date": "2026-12-20",
+  "contract": "v0.5 (event naming per EXCHANGE v0.5 registration; station data itself contract-version independent)",
+  "purpose": "M5-v2 input: real metro station/platform/track data replacing M5-v1 fictional stations (strict review R2/R5).",
+  "sources": [
+    {
+      "file": "client/src/manor/engine.ts",
+      "what": "buildMetroGen station defs L23645-23657; platformLayout L23800-23815; metroStopS L24629-24643; metroCarCovered L24649-24660; buildMetroTrain L24368+; metroCallHere L26459-26483; driveToward L25776-25803; transitInfo panel filter L26229-26236; buildMetroHub L23932-24018; reserved corners L23740-23776"
+    },
+    {
+      "file": "client/src/manor/data.ts",
+      "what": "buildTeleports specials L259-261 (M2 teleport layer); FLOOR_Y[-2]=-7 L13"
+    },
+    {
+      "file": "M2-v2 data/scene/scene-traffic.json",
+      "what": "6 teleportPoints (3 metro incl. hub, 3 rail); 5 nodes (metro head, outer ring placeholder, rail loop, rail-gate platform, train loco). Generated from data.ts teleports verbatim (generate_scenes.py L422-441)."
+    },
+    {
+      "file": "reviews/M5-v1-复核报告.md (strict)",
+      "what": "R1 teleport-call ban, R2 fictional stations, R5 verify against real data + B2 zero-intersection"
+    },
+    {
+      "file": "reviews/M5M7M9M11-v1-复核报告.md",
+      "what": "R2 verify must read M2 real data; v0.5 event naming sync"
+    }
+  ],
+  "stationCountVerdict": {
+    "namedStopsInEngineDefs": 8,
+    "hubEntries": 1,
+    "totalDefsEntries": 9,
+    "physicalRingPlatforms": 4,
+    "hubHallRailConnected": false,
+    "panelDisplayedStations": 4,
+    "panelIds": [
+      "southSM",
+      "houseEM",
+      "backSM",
+      "lawnWM"
+    ],
+    "explanation": "Engine defs list 9 entries: 8 named service stops + B2 hub. East side 3 named stops (englishSM/houseEM/gazeboM) share ONE 38m platform; west side 3 (lakeSM/lawnWM/frenchSM) share ONE 38m platform; south/north are single 26m platforms. Physical platforms = 4. Panel (transitInfo) filters to the 4 representatives (engine.ts L26229-26230, luo 22:48). Historical complaint 'panel showed 9, only 4 platforms exist' is resolved in current source: display=4, named stops=8 (+hub), platforms=4. M5-v2 station table MUST be generated from physicalPlatforms below; namedStops are destination aliases mapping to platforms (nearMetroId mapping L26242-26244).",
+    "m2TeleportLayerNote": "M2 scene-traffic has only tp-metro-english / tp-metro-lake / tp-metro-hub. These are data.ts teleport spawn points, NOT the station table. Their XZ differ from engine platform centres (see m2Teleports). Do not use teleport XZ as platform centres or stop points."
+  },
+  "track": {
+    "type": "closed Catmull-Rom ring (three.js CatmullRomCurve3, closed, tension 0.5), makeTrack N=900 spaced samples, engine.ts L23495-23543",
+    "controlPointsXZ": [
+      [
+        0,
+        28.5
+      ],
+      [
+        16,
+        28.5
+      ],
+      [
+        28,
+        27.5
+      ],
+      [
+        34.5,
+        22
+      ],
+      [
+        36,
+        12
+      ],
+      [
+        36,
+        0
+      ],
+      [
+        36,
+        -12
+      ],
+      [
+        34.5,
+        -20
+      ],
+      [
+        28,
+        -25
+      ],
+      [
+        16,
+        -26
+      ],
+      [
+        0,
+        -26
+      ],
+      [
+        -16,
+        -26
+      ],
+      [
+        -28,
+        -25
+      ],
+      [
+        -34.5,
+        -20
+      ],
+      [
+        -36,
+        -12
+      ],
+      [
+        -36,
+        0
+      ],
+      [
+        -36,
+        12
+      ],
+      [
+        -34.5,
+        22
+      ],
+      [
+        -28,
+        27.5
+      ],
+      [
+        -16,
+        28.5
+      ]
+    ],
+    "yBase": -7.85,
+    "gaugeM": 1.435,
+    "bedWidthM": 3.5,
+    "ringLengthM": 231.4,
+    "ringLengthMethod": "Python replication of uniform Catmull-Rom (tension 0.5) with 400 segments/span; three.js getSpacedPoints(900) may differ by <0.5m. Recompute in-engine at CI and overwrite; treat s values as ±0.5m until then.",
+    "sOrigin": "s=0 at first control point [0,28.5] (south edge centre), increasing along control-point order (south -> east -> north -> west).",
+    "tunnel": {
+      "radiusM": 2.45,
+      "centreY": -6.05,
+      "mouthOffsetsM": {
+        "hub": [
+          13.2,
+          13.2
+        ],
+        "southSM": [
+          13.2,
+          13.2
+        ],
+        "backSM": [
+          13.2,
+          13.2
+        ],
+        "englishSM": [
+          6.2,
+          0
+        ],
+        "houseEM": [
+          0,
+          0
+        ],
+        "gazeboM": [
+          0,
+          6.2
+        ],
+        "lakeSM": [
+          8.45,
+          0
+        ],
+        "lawnWM": [
+          0,
+          0
+        ],
+        "frenchSM": [
+          0,
+          8.45
+        ]
+      },
+      "source": "engine.ts L23669-23674"
+    },
+    "b2Isolation": {
+      "b2SecretRectXZ": {
+        "x": [
+          -26,
+          26
+        ],
+        "z": [
+          -8,
+          8
+        ]
+      },
+      "minCentrelineDistanceM": 10.0,
+      "clearanceAfterBedHalfWidthM": 8.25,
+      "intersects": false,
+      "method": "min distance from replicated ring polyline to rect; bed half-width 1.75m subtracted. Hub hall z[12.4,20.8] also outside rect. R5 assertion: recompute with real track nodes in v2 verify."
+    }
+  },
+  "physicalPlatforms": [
+    {
+      "platformId": "southSM",
+      "name": "南大站",
+      "trackPointXZ": [
+        0,
+        28.5
+      ],
+      "normalXZ": [
+        0,
+        1
+      ],
+      "platformCentreXZ": [
+        0.0,
+        33.6
+      ],
+      "platformY": -7,
+      "platformLengthM": 26,
+      "platformDepthM": 7.4,
+      "platformCentreS": 0,
+      "stopS_headCarCentre": 9.2,
+      "stopHeadXZ": [
+        9.2,
+        28.57
+      ],
+      "elevatorShaftsXZ": [
+        [
+          -11.0,
+          35.0
+        ],
+        [
+          11.0,
+          35.0
+        ]
+      ],
+      "elevatorCount": 2,
+      "stairTangentOffsetsM": [
+        8.0,
+        -8.0
+      ],
+      "stairAnchorXZ_approx": [
+        [
+          -8.0,
+          35.0
+        ],
+        [
+          8.0,
+          35.0
+        ]
+      ],
+      "coveredCars_whenStopped": [
+        0,
+        1,
+        2
+      ],
+      "uncoveredCars_doorsStayShut": [
+        3,
+        4
+      ]
+    },
+    {
+      "platformId": "houseEM",
+      "name": "主楼东站",
+      "trackPointXZ": [
+        36,
+        -2
+      ],
+      "normalXZ": [
+        1,
+        0
+      ],
+      "platformCentreXZ": [
+        41.1,
+        -3.0
+      ],
+      "platformY": -7,
+      "platformLengthM": 38,
+      "platformDepthM": 7.4,
+      "platformCentreS": 62.01,
+      "stopS_headCarCentre": 77.21,
+      "stopHeadXZ": [
+        35.31,
+        -18.15
+      ],
+      "elevatorShaftsXZ": [
+        [
+          42.5,
+          12.0
+        ],
+        [
+          42.5,
+          -18.0
+        ]
+      ],
+      "elevatorCount": 2,
+      "stairTangentOffsetsM": [
+        10.9,
+        -10.9
+      ],
+      "stairAnchorXZ_approx": [
+        [
+          42.5,
+          7.9
+        ],
+        [
+          42.5,
+          -13.9
+        ]
+      ],
+      "coveredCars_whenStopped": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "uncoveredCars_doorsStayShut": []
+    },
+    {
+      "platformId": "backSM",
+      "name": "后花园站",
+      "trackPointXZ": [
+        0,
+        -26
+      ],
+      "normalXZ": [
+        0,
+        -1
+      ],
+      "platformCentreXZ": [
+        0.0,
+        -31.1
+      ],
+      "platformY": -7,
+      "platformLengthM": 26,
+      "platformDepthM": 7.4,
+      "platformCentreS": 115.7,
+      "stopS_headCarCentre": 124.9,
+      "stopHeadXZ": [
+        -9.2,
+        -26.07
+      ],
+      "elevatorShaftsXZ": [
+        [
+          11.0,
+          -32.5
+        ],
+        [
+          -11.0,
+          -32.5
+        ]
+      ],
+      "elevatorCount": 2,
+      "stairTangentOffsetsM": [
+        8.0,
+        -8.0
+      ],
+      "stairAnchorXZ_approx": [
+        [
+          8.0,
+          -32.5
+        ],
+        [
+          -8.0,
+          -32.5
+        ]
+      ],
+      "coveredCars_whenStopped": [
+        0,
+        1,
+        2
+      ],
+      "uncoveredCars_doorsStayShut": [
+        3,
+        4
+      ]
+    },
+    {
+      "platformId": "lawnWM",
+      "name": "广场西站",
+      "trackPointXZ": [
+        -36,
+        -2
+      ],
+      "normalXZ": [
+        -1,
+        0
+      ],
+      "platformCentreXZ": [
+        -41.1,
+        -0.75
+      ],
+      "platformY": -7,
+      "platformLengthM": 38,
+      "platformDepthM": 7.4,
+      "platformCentreS": 171.63,
+      "stopS_headCarCentre": 186.83,
+      "stopHeadXZ": [
+        -35.86,
+        14.44
+      ],
+      "elevatorShaftsXZ": [
+        [
+          -42.5,
+          -15.75
+        ],
+        [
+          -42.5,
+          14.25
+        ]
+      ],
+      "elevatorCount": 2,
+      "stairTangentOffsetsM": [
+        10.9,
+        -10.9
+      ],
+      "stairAnchorXZ_approx": [
+        [
+          -42.5,
+          -11.65
+        ],
+        [
+          -42.5,
+          10.15
+        ]
+      ],
+      "coveredCars_whenStopped": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "uncoveredCars_doorsStayShut": []
+    }
+  ],
+  "namedStops": [
+    {
+      "stopId": "southSM",
+      "name": "南大站",
+      "defXZ": [
+        0,
+        28.5
+      ],
+      "stationS": 0,
+      "distanceToTrackCentrelineM": 0.0,
+      "servedByPlatformId": "southSM",
+      "stopS_headCarCentre": 9.2,
+      "isPanelRepresentative": true
+    },
+    {
+      "stopId": "englishSM",
+      "name": "英式花园站",
+      "defXZ": [
+        36,
+        10
+      ],
+      "stationS": 49.02,
+      "distanceToTrackCentrelineM": 0.09,
+      "servedByPlatformId": "houseEM",
+      "stopS_headCarCentre": 77.21,
+      "isPanelRepresentative": false
+    },
+    {
+      "stopId": "houseEM",
+      "name": "主楼东站",
+      "defXZ": [
+        36,
+        -2
+      ],
+      "stationS": 61.0,
+      "distanceToTrackCentrelineM": 0.02,
+      "servedByPlatformId": "houseEM",
+      "stopS_headCarCentre": 77.21,
+      "isPanelRepresentative": true
+    },
+    {
+      "stopId": "gazeboM",
+      "name": "东侧休闲站",
+      "defXZ": [
+        36,
+        -16
+      ],
+      "stationS": 74.98,
+      "distanceToTrackCentrelineM": 0.29,
+      "servedByPlatformId": "houseEM",
+      "stopS_headCarCentre": 77.21,
+      "isPanelRepresentative": false
+    },
+    {
+      "stopId": "backSM",
+      "name": "后花园站",
+      "defXZ": [
+        0,
+        -26
+      ],
+      "stationS": 115.7,
+      "distanceToTrackCentrelineM": 0.0,
+      "servedByPlatformId": "backSM",
+      "stopS_headCarCentre": 124.9,
+      "isPanelRepresentative": true
+    },
+    {
+      "stopId": "lakeSM",
+      "name": "人工湖站",
+      "defXZ": [
+        -36,
+        -11.5
+      ],
+      "stationS": 160.9,
+      "distanceToTrackCentrelineM": 0.04,
+      "servedByPlatformId": "lawnWM",
+      "stopS_headCarCentre": 186.83,
+      "isPanelRepresentative": false
+    },
+    {
+      "stopId": "lawnWM",
+      "name": "广场西站",
+      "defXZ": [
+        -36,
+        -2
+      ],
+      "stationS": 170.39,
+      "distanceToTrackCentrelineM": 0.02,
+      "servedByPlatformId": "lawnWM",
+      "stopS_headCarCentre": 186.83,
+      "isPanelRepresentative": true
+    },
+    {
+      "stopId": "frenchSM",
+      "name": "法式花园站",
+      "defXZ": [
+        -36,
+        10
+      ],
+      "stationS": 182.38,
+      "distanceToTrackCentrelineM": 0.09,
+      "servedByPlatformId": "lawnWM",
+      "stopS_headCarCentre": 186.83,
+      "isPanelRepresentative": false
+    }
+  ],
+  "hub": {
+    "id": "hub",
+    "name": "B2总站",
+    "defXZ": [
+      0,
+      17
+    ],
+    "platformCentreXZ": [
+      0,
+      14.6
+    ],
+    "platformY": -7,
+    "platformLengthM": 20.6,
+    "platformDepthM": 8.4,
+    "railConnected": false,
+    "serviceableAsMetroDestination": false,
+    "stopS_headCarCentre": null,
+    "whyNoStopS": "Hub XZ [0,17] is 11.5m from the nearest ring point (south edge [0,28.5]); raw sNear would snap to s=0 and must NOT be used as a stop. Engine excludes hub everywhere: auto-run filter s.id!=='hub' (L25968, L25950), metroCallHere/metroRide reject hub with message (L26468-26471, L26489-26492). Hub is teleport/walk-in only (tp-metro-hub), per luo: B2总站不接轨保持不通、外侧一圈通车.",
+    "elevatorShaftsXZ": [
+      [
+        8.6,
+        14.2
+      ],
+      [
+        -8.6,
+        14.2
+      ]
+    ],
+    "elevatorCount": 2,
+    "extensionStub": {
+      "mouthXZ": [
+        9.5,
+        14.6
+      ],
+      "note": "hub.platX+9.5 sealed stub, engine.ts L23778-23790; reserved, not connected"
+    },
+    "source": "buildMetroHub engine.ts L23932-24018; interact text L24015-24017"
+  },
+  "train": {
+    "cars": 5,
+    "carLengthM": 7.6,
+    "carWidthM": 2.5,
+    "carPitchM": 8.15,
+    "totalSpanM": 40.2,
+    "totalSpanNote": "head car centre to tail car centre = 4*8.15=32.6m; plus one car length 7.6 = 40.2m end-to-end (gap 0.55m between cars). Source: buildMetroTrain L24373-24378 (L=7.6,W=2.5, 5 cars), placeMetroTrain L24675 (cs = s - i*8.15).",
+    "throughGangway": true,
+    "throughNote": "五节全贯通: walkIn across all 5 cars (engine.ts L17849). Passengers may walk to a covered car to alight.",
+    "doorsPerCarSide": "1 double-leaf centre door per side (opening z[-0.82,0.82]); 4 door meshes per car in code (2 sides x 2 leaves), plates 2 per car (1 per side). Source L24406-24428 approx; verify leaf count in CI.",
+    "alignment": {
+      "specLabel": "metro headLeft / train headRight (frozen in M5 review)",
+      "operationalRule": "stopS = platformCentreS + (platformLength/2 - 3.8); head car CENTRE stops at stopS; car i centre at stopS - i*8.15. Head is always at the +s end of the platform regardless of arrival direction (reversing, never flipping). Implement by this formula, not by screen left/right. Source metroStopS L24629-24643; railStopS identical formula L25264-25278."
+    },
+    "doorCoverageRule": {
+      "formula": "offset_i = (L/2 - 3.8) - i*8.15; covered iff |offset_i| <= L/2 - 0.9",
+      "source": "metroCarCovered L24649-24660",
+      "results": {
+        "26m platforms (southSM/backSM)": "cars 0,1,2 covered; cars 3,4 (tail) doors+plates stay shut",
+        "38m platforms (houseEM/lawnWM)": "all 5 cars covered"
+      },
+      "note": "Train (40.2m) is longer than every platform; tail overhang is intended (luo round 42). Uncovered cars: doors locked, plates retracted, boarding/alighting blocked (L26017, L26037); in-car announcement/UI should direct passengers forward. M5-v1 0.3m safety-margin variant is superseded by this engine formula (0.9m car-centre margin); if v2 keeps a per-door margin, prove equivalence on real lengths."
+    },
+    "doorPlateSequence": {
+      "arrival": "train stops (driveToward true) -> state=dwell -> doorOpen ramps +1.8/s; plates extend with door factor only in dwell (placeMetroTrain L24682-24687)",
+      "departure": "doorOpen ramps -2.4/s; driveToward starts only when doorOpen<=0.02 (L25978); plates are 0 outside dwell",
+      "v2Requirement": "Implement explicit frozen sequence: arrive -> open doors -> extend plates; depart -> retract plates -> close doors -> move. Web couples plate scale to door factor (visually equivalent); v2 must sequence plate retract strictly before door close completes and before any motion, and prove it in verify with state trace, not screenshots."
+    }
+  },
+  "callAndDispatch": {
+    "webBehaviour": "metroCallHere (L26459-26483): sets destId to nearest non-hub station, state=run; train then really drives via driveToward (maxSpeed 13, accel 3.2, decel 3.6, L25982-25983). No teleport anywhere in web call path. Auto-boards on arrival if pendingMetroDest set (L25986-26010).",
+    "driveTowardParams": {
+      "maxSpeedMps": 13,
+      "accelMps2": 3.2,
+      "decelMps2": 3.6,
+      "brakeDist": "v^2/(2*decel)+0.4",
+      "creep": "last metres floor speed min(0.85, remain*0.9) so arrival always lands (round 43 fix)",
+      "arrivalTolM": 0.12,
+      "source": "L25776-25803"
+    },
+    "realRunTimes_betweenPlatforms": [
+      {
+        "from": "houseEM",
+        "to": "southSM",
+        "arcDistanceM": 68.0,
+        "realRunSeconds_webParams": 10.02
+      },
+      {
+        "from": "houseEM",
+        "to": "lawnWM",
+        "arcDistanceM": 109.6,
+        "realRunSeconds_webParams": 13.22
+      },
+      {
+        "from": "backSM",
+        "to": "southSM",
+        "arcDistanceM": 115.7,
+        "realRunSeconds_webParams": 13.8
+      },
+      {
+        "from": "backSM",
+        "to": "houseEM",
+        "arcDistanceM": 47.7,
+        "realRunSeconds_webParams": 7.7
+      },
+      {
+        "from": "backSM",
+        "to": "lawnWM",
+        "arcDistanceM": 61.9,
+        "realRunSeconds_webParams": 8.93
+      },
+      {
+        "from": "lawnWM",
+        "to": "southSM",
+        "arcDistanceM": 53.8,
+        "realRunSeconds_webParams": 9.22
+      }
+    ],
+    "fiveSecondVerdict": "HARD 5s guarantee is NOT achievable by real running with one train at web parameters: inter-platform calls take 7.7-13.8s (simulated driveToward at 60fps incl. creep). 5s covers only ~15m of travel. Web ETA display itself uses dist/10+2 (L26224-26225) and never promised 5s.",
+    "v2Requirements": [
+      "Ban: no headS rewrite / position snap in call handling (strict R1). Train must run from its current s continuously; verify must log s(t) monotonic-continuous (no jump > speed*dt + epsilon) for worst-case call (southSM<->backSM).",
+      "Report honest ETA from real arc distance + driveToward profile; UI shows countdown from actual motion.",
+      "5s口径 decision required from luo (see options). Until decided, v2 implements real running + ETA and flags 5s as UNMET with numbers, instead of faking it."
+    ],
+    "optionsForLuo": [
+      {
+        "option": "A accept real ETA (7.7-13.8s worst inter-platform)",
+        "cost": "none; matches web behaviour"
+      },
+      {
+        "option": "B two trains, opposite standby midpoints",
+        "effect": "worst arc ~57.8m -> ~9.4s at web params; still >5s"
+      },
+      {
+        "option": "C raise call-run params (e.g. vmax 20, accel/decel 5)",
+        "effect": "57.8m -> ~6.7s; 115.7m -> ~11.0s; still >5s worst case; ride comfort/braking realism trade-off"
+      },
+      {
+        "option": "D standby train at every platform (4 trains)",
+        "effect": "call ~0s (already there); most modelling/memory cost; conflicts with current one-train web design"
+      },
+      {
+        "option": "E redefine 5s as 'train starts moving / doors respond within 5s' + honest ETA",
+        "effect": "keeps responsiveness promise without physics violation"
+      }
+    ]
+  },
+  "reservedInterfaces": {
+    "corners": [
+      {
+        "cornerXZ": [
+          34.5,
+          22
+        ],
+        "directionXZ": [
+          0.854,
+          0.52
+        ],
+        "mouthXZ": [
+          36.55,
+          23.25
+        ],
+        "capXZ": [
+          39.45,
+          25.02
+        ],
+        "centreY": -6.05,
+        "status": "sealed_reserved"
+      },
+      {
+        "cornerXZ": [
+          -34.5,
+          22
+        ],
+        "directionXZ": [
+          -0.854,
+          0.52
+        ],
+        "mouthXZ": [
+          -36.55,
+          23.25
+        ],
+        "capXZ": [
+          -39.45,
+          25.02
+        ],
+        "centreY": -6.05,
+        "status": "sealed_reserved"
+      },
+      {
+        "cornerXZ": [
+          34.5,
+          -20
+        ],
+        "directionXZ": [
+          0.854,
+          -0.52
+        ],
+        "mouthXZ": [
+          36.55,
+          -21.25
+        ],
+        "capXZ": [
+          39.45,
+          -23.02
+        ],
+        "centreY": -6.05,
+        "status": "sealed_reserved"
+      },
+      {
+        "cornerXZ": [
+          -34.5,
+          -20
+        ],
+        "directionXZ": [
+          -0.854,
+          -0.52
+        ],
+        "mouthXZ": [
+          -36.55,
+          -21.25
+        ],
+        "capXZ": [
+          -39.45,
+          -23.02
+        ],
+        "centreY": -6.05,
+        "status": "sealed_reserved"
+      }
+    ],
+    "hubStub": "see hub.extensionStub",
+    "rule": "Reserved only: sealed caps, no track connection, must not break existing ring (luo 22:05). Source L23740-23776."
+  },
+  "m2Teleports": [
+    {
+      "id": "tp-metro-english",
+      "name": "地铁英式花园站",
+      "position": [
+        36.6,
+        -7.0,
+        6.0
+      ],
+      "yaw": -1.570796,
+      "nearestPlatform": "houseEM",
+      "platformCentreXZ": [
+        41.1,
+        -3.0
+      ],
+      "note": "Teleport XZ != platform centre (dx -4.5, dz +9.0). Landing is track-side; baseline-B alignment pending. M5 must not derive stopS from this."
+    },
+    {
+      "id": "tp-metro-lake",
+      "name": "地铁人工湖站",
+      "position": [
+        -36.6,
+        -7.0,
+        -16.0
+      ],
+      "yaw": 1.570796,
+      "nearestPlatform": "lawnWM",
+      "platformCentreXZ": [
+        -41.1,
+        -0.75
+      ],
+      "note": "Teleport XZ != platform centre (dx +4.5, dz -15.25). Same baseline-B note."
+    },
+    {
+      "id": "tp-metro-hub",
+      "name": "地铁B2总站",
+      "position": [
+        0.0,
+        -7.0,
+        14.4
+      ],
+      "yaw": 3.141593,
+      "nearestPlatform": "hub",
+      "platformCentreXZ": [
+        0,
+        14.6
+      ],
+      "note": "Matches hub hall (dz -0.2). Teleport-in only; never a metro destination."
+    }
+  ],
+  "railReference_forContrast": {
+    "note": "Garden railway shares the same ring control points at y=4.64 (elevated), 8 named stops, 4 panel representatives (southS/houseE/backS/lawnW), identical stop formula. Included only so M5 does not confuse rail/metro tables. Rail M2 teleports: tp-rail-gate [-17.5,0.61,30.6], tp-rail-english [38.1,0.61,10.0], tp-rail-back [0.0,0.61,-28.1] (legacy ground-level spawns; current rail is elevated y 5.52 platform — baseline-B item).",
+    "source": "buildRailwayGen L24731+, railStopS L25264-25278, transitInfo L26237-26241"
+  },
+  "unverified": [
+    "Ring length & all s values: Python Catmull-Rom replication, not three.js runtime output. Recompute with makeTrack in CI; expect <0.5m drift. Platform XZ/lengths/offsets are literal source constants (verified).",
+    "Stair footprint geometry: tangent offsets (±8.0/±10.9) + normal 6.5 verified from buildStationStairs call (L25048-25049); exact stair mesh extents not extracted — read buildStationStairs body before modelling.",
+    "Door leaf/plate counts per car: inferred from buildMetroTrain loops; confirm mesh counts in CI dump.",
+    "M2 teleport landing vs platform centre mismatch (english/lake): whether baseline B moves teleports or keeps them is undecided; M5-v2 must not silently move frozen M2 teleports.",
+    "headLeft/headRight spec labels vs +s-end formula: formula is ground truth; label mapping to spec drawings unverified against spec PDF (not in pack).",
+    "5s call口径: undecided (options A-E). No v2 pass criterion may assert 5s until luo picks an option."
+  ],
+  "v2VerifyAssertions": [
+    "Station table generated from this JSON (or M2+engine dump) — zero hand-typed station names/coords in verify script (strict R2/R5).",
+    "Each platform: stopS recomputed from track sNear + (L/2-3.8) matches JSON within tolerance; head car centre error <0.05m at dwell in 60fps and 30fps sims (strict R4).",
+    "Door coverage on real lengths: 26m -> cars[3,4] shut; 38m -> all open; plates only on covered cars; uncovered-car boarding attempts rejected.",
+    "Call worst case southSM<->backSM: s(t) continuous, no jump; measured time reported honestly vs 5s口径 decision.",
+    "Track node bounding boxes vs B2 rect x[-26,26] z[-8,8]: zero intersection (strict R5), computed from geometry, not a single x literal.",
+    "Hub: metro destination list excludes hub; call at hub returns not-connected; no track geometry connects hub stub/corners to ring.",
+    "EventBus: subscribe/publish M1 strong-typed events only (strict R3); payload field-for-field table vs EventBus.swift in evidence."
+  ]
+}

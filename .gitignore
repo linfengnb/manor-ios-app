@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+DerivedData/
+*.xcodeproj/
+build.log
+test.log
+.DS_Store

@@ -1,0 +1,1482 @@
+{
+  "sceneId": "f2",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "f2-bed1-door-node",
+      "type": "door",
+      "mesh": "res://mesh/door-leaf-std",
+      "material": "res://mat/door-wood-oak",
+      "transform": {
+        "position": [
+          -9.5,
+          5.65,
+          1.5
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.3,
+          0.12
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          1.1,
+          2.3,
+          0.12
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "door",
+        "no-plant-zone",
+        "room-bed1"
+      ]
+    },
+    {
+      "id": "f2-bed1-floor",
+      "type": "mesh",
+      "mesh": "res://mesh/floor-slab",
+      "material": "res://mat/floor-f2-bed1",
+      "transform": {
+        "position": [
+          -9.5,
+          4.45,
+          4.75
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          7.0,
+          0.1,
+          6.5
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          7.0,
+          0.1,
+          6.5
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "floor-decor",
+        "no-plant-zone",
+        "room-bed1",
+        "kind-bedroom"
+      ]
+    },
+    {
+      "id": "f2-bed2-door-node",
+      "type": "door",
+      "mesh": "res://mesh/door-leaf-std",
+      "material": "res://mat/door-wood-oak",
+      "transform": {
+        "position": [
+          16.0,
+          5.65,
+          1.5
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.3,
+          0.12
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          1.1,
+          2.3,
+          0.12
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "door",
+        "no-plant-zone",
+        "room-bed2"
+      ]
+    },
+    {
+      "id": "f2-bed2-floor",
+      "type": "mesh",
+      "mesh": "res://mesh/floor-slab",
+      "material": "res://mat/floor-f2-bed2",
+      "transform": {
+        "position": [
+          16.0,
+          4.45,
+          4.75
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          6.0,
+          0.1,
+          6.5
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          6.0,
+          0.1,
+          6.5
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "floor-decor",
+        "no-plant-zone",
+        "room-bed2",
+        "kind-bedroom"
+      ]
+    },
+    {
+      "id": "f2-bed3-door-node",
+      "type": "door",
+      "mesh": "res://mesh/door-leaf-std",
+      "material": "res://mat/door-wood-oak",
+      "transform": {
+        "position": [
+          22.5,
+          5.65,
+          1.5
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.3,
+          0.12
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          1.1,
+          2.3,
+          0.12
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "door",
+        "no-plant-zone",
+        "room-bed3"
+      ]
+    },
+    {
+      "id": "f2-bed3-floor",
+      "type": "mesh",
+      "mesh": "res://mesh/floor-slab",
+      "material": "res://mat/floor-f2-bed3",
+      "transform": {
+        "position": [
+          22.5,
+          4.45,
+          4.75
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          7.0,
+          0.1,
+          6.5
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          7.0,
+          0.1,
+          6.5
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "floor-decor",
+        "no-plant-zone",
+        "room-bed3",
+        "kind-bedroom"
+      ]
+    },
+    {
+      "id": "f2-elev-hall-w2-floor",
+      "type": "mesh",
+      "mesh": "res://mesh/floor-slab",
+      "material": "res://mat/floor-f2-elev-hall-w2",
+      "transform": {
+        "position": [
+          -7.7,
+          4.45,
+          -4.75
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          3.4,
+          0.1,
+          6.5
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          3.4,
+          0.1,
+          6.5
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "floor-decor",
+        "no-plant-zone",
+        "room-elev-hall-w2",
+        "kind-elevatorHall"
+      ]
+    },
+    {
+      "id": "f2-elev-hall2-floor",
+      "type": "mesh",
+      "mesh": "res://mesh/floor-slab",
+      "material": "res://mat/floor-f2-elev-hall2",
+      "transform": {
+        "position": [
+          7.7,
+          4.45,
+          -4.75
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          3.4,
+          0.1,
+          6.5
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          3.4,
+          0.1,
+          6.5
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "floor-decor",
+        "no-plant-zone",
+        "room-elev-hall2",
+        "kind-elevatorHall"
+      ]
+    },
+    {
+      "id": "f2-master-bath-door-node",
+      "type": "door",
+      "mesh": "res://mesh/door-leaf-std",
+      "material": "res://mat/door-wood-oak",
+      "transform": {
+        "position": [
+          -11.8,
+          5.65,
+          -1.5
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.3,
+          0.12
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          1.1,
+          2.3,
+          0.12
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "door",
+        "no-plant-zone",
+        "room-master-bath"
+      ]
+    },
+    {
+      "id": "f2-master-bath-floor",
+      "type": "mesh",
+      "mesh": "res://mesh/floor-slab",
+      "material": "res://mat/floor-f2-master-bath",
+      "transform": {
+        "position": [
+          -11.8,
+          4.45,
+          -4.75
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          4.8,
+          0.1,
+          6.5
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          4.8,
+          0.1,
+          6.5
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "floor-decor",
+        "no-plant-zone",
+        "room-master-bath",
+        "kind-bath"
+      ]
+    },
+    {
+      "id": "f2-master-door-node",
+      "type": "door",
+      "mesh": "res://mesh/door-leaf-std",
+      "material": "res://mat/door-wood-oak",
+      "transform": {
+        "position": [
+          -19.5,
+          5.65,
+          1.5
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.3,
+          0.12
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          1.1,
+          2.3,
+          0.12
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "door",
+        "no-plant-zone",
+        "room-master"
+      ]
+    },
+    {
+      "id": "f2-master-floor",
+      "type": "mesh",
+      "mesh": "res://mesh/floor-slab",
+      "material": "res://mat/floor-f2-master",
+      "transform": {
+        "position": [
+          -19.5,
+          4.45,
+          4.75
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          13.0,
+          0.1,
+          6.5
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          13.0,
+          0.1,
+          6.5
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "floor-decor",
+        "no-plant-zone",
+        "room-master",
+        "kind-master"
+      ]
+    },
+    {
+      "id": "f2-pantry2-door-node",
+      "type": "door",
+      "mesh": "res://mesh/door-leaf-std",
+      "material": "res://mat/door-wood-oak",
+      "transform": {
+        "position": [
+          15.2,
+          5.65,
+          -1.5
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.3,
+          0.12
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          1.1,
+          2.3,
+          0.12
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "door",
+        "no-plant-zone",
+        "room-pantry2"
+      ]
+    },
+    {
+      "id": "f2-pantry2-floor",
+      "type": "mesh",
+      "mesh": "res://mesh/floor-slab",
+      "material": "res://mat/floor-f2-pantry2",
+      "transform": {
+        "position": [
+          15.25,
+          4.45,
+          -4.75
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          2.5,
+          0.1,
+          6.5
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          2.5,
+          0.1,
+          6.5
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "floor-decor",
+        "no-plant-zone",
+        "room-pantry2",
+        "kind-pantry"
+      ]
+    },
+    {
+      "id": "f2-reading-door-node",
+      "type": "door",
+      "mesh": "res://mesh/door-leaf-std",
+      "material": "res://mat/door-wood-oak",
+      "transform": {
+        "position": [
+          11.7,
+          5.65,
+          -1.5
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.3,
+          0.12
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          1.1,
+          2.3,
+          0.12
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "door",
+        "no-plant-zone",
+        "room-reading"
+      ]
+    },
+    {
+      "id": "f2-reading-floor",
+      "type": "mesh",
+      "mesh": "res://mesh/floor-slab",
+      "material": "res://mat/floor-f2-reading",
+      "transform": {
+        "position": [
+          11.7,
+          4.45,
+          -4.75
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          4.6,
+          0.1,
+          6.5
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          4.6,
+          0.1,
+          6.5
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "floor-decor",
+        "no-plant-zone",
+        "room-reading",
+        "kind-reading"
+      ]
+    },
+    {
+      "id": "f2-sitting-door-node",
+      "type": "door",
+      "mesh": "res://mesh/door-leaf-std",
+      "material": "res://mat/door-wood-oak",
+      "transform": {
+        "position": [
+          9.5,
+          5.65,
+          1.5
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.3,
+          0.12
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          1.1,
+          2.3,
+          0.12
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "door",
+        "no-plant-zone",
+        "room-sitting"
+      ]
+    },
+    {
+      "id": "f2-sitting-floor",
+      "type": "mesh",
+      "mesh": "res://mesh/floor-slab",
+      "material": "res://mat/floor-f2-sitting",
+      "transform": {
+        "position": [
+          9.5,
+          4.45,
+          4.75
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          7.0,
+          0.1,
+          6.5
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          7.0,
+          0.1,
+          6.5
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "floor-decor",
+        "no-plant-zone",
+        "room-sitting",
+        "kind-sitting"
+      ]
+    },
+    {
+      "id": "f2-stair-e2-door-node",
+      "type": "door",
+      "mesh": "res://mesh/door-leaf-std",
+      "material": "res://mat/door-wood-oak",
+      "transform": {
+        "position": [
+          22.5,
+          5.65,
+          -1.5
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.3,
+          0.12
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          1.1,
+          2.3,
+          0.12
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "door",
+        "no-plant-zone",
+        "room-stair-e2"
+      ]
+    },
+    {
+      "id": "f2-stair-e2-floor",
+      "type": "mesh",
+      "mesh": "res://mesh/floor-slab",
+      "material": "res://mat/floor-f2-stair-e2",
+      "transform": {
+        "position": [
+          22.5,
+          4.45,
+          -4.75
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          7.0,
+          0.1,
+          6.5
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          7.0,
+          0.1,
+          6.5
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "floor-decor",
+        "no-plant-zone",
+        "room-stair-e2",
+        "kind-stair"
+      ]
+    },
+    {
+      "id": "f2-stair-w2-door-node",
+      "type": "door",
+      "mesh": "res://mesh/door-leaf-std",
+      "material": "res://mat/door-wood-oak",
+      "transform": {
+        "position": [
+          -22.5,
+          5.65,
+          -1.5
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.3,
+          0.12
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          1.1,
+          2.3,
+          0.12
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "door",
+        "no-plant-zone",
+        "room-stair-w2"
+      ]
+    },
+    {
+      "id": "f2-stair-w2-floor",
+      "type": "mesh",
+      "mesh": "res://mesh/floor-slab",
+      "material": "res://mat/floor-f2-stair-w2",
+      "transform": {
+        "position": [
+          -22.5,
+          4.45,
+          -4.75
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          7.0,
+          0.1,
+          6.5
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          7.0,
+          0.1,
+          6.5
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "floor-decor",
+        "no-plant-zone",
+        "room-stair-w2",
+        "kind-stair"
+      ]
+    },
+    {
+      "id": "f2-storage2-door-node",
+      "type": "door",
+      "mesh": "res://mesh/door-leaf-std",
+      "material": "res://mat/door-wood-oak",
+      "transform": {
+        "position": [
+          17.7,
+          5.65,
+          -1.5
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.3,
+          0.12
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          1.1,
+          2.3,
+          0.12
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "door",
+        "no-plant-zone",
+        "room-storage2"
+      ]
+    },
+    {
+      "id": "f2-storage2-floor",
+      "type": "mesh",
+      "mesh": "res://mesh/floor-slab",
+      "material": "res://mat/floor-f2-storage2",
+      "transform": {
+        "position": [
+          17.75,
+          4.45,
+          -4.75
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          2.5,
+          0.1,
+          6.5
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          2.5,
+          0.1,
+          6.5
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "floor-decor",
+        "no-plant-zone",
+        "room-storage2",
+        "kind-storage"
+      ]
+    },
+    {
+      "id": "f2-wardrobe-door-node",
+      "type": "door",
+      "mesh": "res://mesh/door-leaf-std",
+      "material": "res://mat/door-wood-oak",
+      "transform": {
+        "position": [
+          -16.6,
+          5.65,
+          -1.5
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.3,
+          0.12
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          1.1,
+          2.3,
+          0.12
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "door",
+        "no-plant-zone",
+        "room-wardrobe"
+      ]
+    },
+    {
+      "id": "f2-wardrobe-floor",
+      "type": "mesh",
+      "mesh": "res://mesh/floor-slab",
+      "material": "res://mat/floor-f2-wardrobe",
+      "transform": {
+        "position": [
+          -16.6,
+          4.45,
+          -4.75
+        ],
+        "rotationY": 0.0,
+        "rotationQuat": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          4.8,
+          0.1,
+          6.5
+        ]
+      },
+      "collider": {
+        "kind": "box",
+        "size": [
+          4.8,
+          0.1,
+          6.5
+        ],
+        "isTrigger": false
+      },
+      "tags": [
+        "floor-decor",
+        "no-plant-zone",
+        "room-wardrobe",
+        "kind-wardrobe"
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "id": "f2-door-bed1",
+      "nodeId": "f2-bed1-door-node",
+      "openMode": "auto",
+      "colliderWhenClosed": true
+    },
+    {
+      "id": "f2-door-bed2",
+      "nodeId": "f2-bed2-door-node",
+      "openMode": "auto",
+      "colliderWhenClosed": true
+    },
+    {
+      "id": "f2-door-bed3",
+      "nodeId": "f2-bed3-door-node",
+      "openMode": "auto",
+      "colliderWhenClosed": true
+    },
+    {
+      "id": "f2-door-master",
+      "nodeId": "f2-master-door-node",
+      "openMode": "auto",
+      "colliderWhenClosed": true
+    },
+    {
+      "id": "f2-door-master-bath",
+      "nodeId": "f2-master-bath-door-node",
+      "openMode": "auto",
+      "colliderWhenClosed": true
+    },
+    {
+      "id": "f2-door-pantry2",
+      "nodeId": "f2-pantry2-door-node",
+      "openMode": "auto",
+      "colliderWhenClosed": true
+    },
+    {
+      "id": "f2-door-reading",
+      "nodeId": "f2-reading-door-node",
+      "openMode": "auto",
+      "colliderWhenClosed": true
+    },
+    {
+      "id": "f2-door-sitting",
+      "nodeId": "f2-sitting-door-node",
+      "openMode": "auto",
+      "colliderWhenClosed": true
+    },
+    {
+      "id": "f2-door-stair-e2",
+      "nodeId": "f2-stair-e2-door-node",
+      "openMode": "auto",
+      "colliderWhenClosed": true
+    },
+    {
+      "id": "f2-door-stair-w2",
+      "nodeId": "f2-stair-w2-door-node",
+      "openMode": "auto",
+      "colliderWhenClosed": true
+    },
+    {
+      "id": "f2-door-storage2",
+      "nodeId": "f2-storage2-door-node",
+      "openMode": "auto",
+      "colliderWhenClosed": true
+    },
+    {
+      "id": "f2-door-wardrobe",
+      "nodeId": "f2-wardrobe-door-node",
+      "openMode": "auto",
+      "colliderWhenClosed": true
+    }
+  ],
+  "teleportPoints": [
+    {
+      "id": "tp-bed1",
+      "sourceId": "tp-bed1",
+      "name": "次卧一",
+      "position": [
+        -9.5,
+        4.5,
+        2.8
+      ],
+      "yaw": 0.0,
+      "floor": "F2"
+    },
+    {
+      "id": "tp-bed2",
+      "sourceId": "tp-bed2",
+      "name": "次卧二",
+      "position": [
+        16.0,
+        4.5,
+        2.8
+      ],
+      "yaw": 0.0,
+      "floor": "F2"
+    },
+    {
+      "id": "tp-bed3",
+      "sourceId": "tp-bed3",
+      "name": "次卧三",
+      "position": [
+        22.5,
+        4.5,
+        2.8
+      ],
+      "yaw": 0.0,
+      "floor": "F2"
+    },
+    {
+      "id": "tp-corridor2",
+      "sourceId": "tp-corridor2",
+      "name": "二楼走廊",
+      "position": [
+        16.0,
+        4.5,
+        0.0
+      ],
+      "yaw": -1.570796,
+      "floor": "F2"
+    },
+    {
+      "id": "tp-elev-hall-w2",
+      "sourceId": "tp-elevHallW2",
+      "name": "西电梯厅·二楼",
+      "position": [
+        -7.35,
+        4.5,
+        -1.0
+      ],
+      "yaw": -3.048529,
+      "floor": "F2"
+    },
+    {
+      "id": "tp-elev-hall2",
+      "sourceId": "tp-elevHall2",
+      "name": "东电梯厅·二楼",
+      "position": [
+        7.35,
+        4.5,
+        -1.0
+      ],
+      "yaw": 3.048529,
+      "floor": "F2"
+    },
+    {
+      "id": "tp-gallery2",
+      "sourceId": "tp-gallery2",
+      "name": "二楼观景回廊",
+      "position": [
+        0.0,
+        4.5,
+        -6.4
+      ],
+      "yaw": 0.0,
+      "floor": "F2"
+    },
+    {
+      "id": "tp-landing2",
+      "sourceId": "tp-landing2",
+      "name": "二楼楼梯平台",
+      "position": [
+        0.0,
+        4.5,
+        -5.2
+      ],
+      "yaw": 0.0,
+      "floor": "F2"
+    },
+    {
+      "id": "tp-master",
+      "sourceId": "tp-master",
+      "name": "主卧套房",
+      "position": [
+        -19.5,
+        4.5,
+        2.8
+      ],
+      "yaw": 0.0,
+      "floor": "F2"
+    },
+    {
+      "id": "tp-master-bath",
+      "sourceId": "tp-masterBath",
+      "name": "主卧浴室",
+      "position": [
+        -11.8,
+        4.5,
+        -2.8
+      ],
+      "yaw": 3.141593,
+      "floor": "F2"
+    },
+    {
+      "id": "tp-pantry2",
+      "sourceId": "tp-pantry2",
+      "name": "小型茶水区",
+      "position": [
+        15.25,
+        4.5,
+        -2.8
+      ],
+      "yaw": 3.141593,
+      "floor": "F2"
+    },
+    {
+      "id": "tp-reading",
+      "sourceId": "tp-reading",
+      "name": "阅读室",
+      "position": [
+        11.7,
+        4.5,
+        -2.8
+      ],
+      "yaw": 3.141593,
+      "floor": "F2"
+    },
+    {
+      "id": "tp-sitting",
+      "sourceId": "tp-sitting",
+      "name": "私人起居室",
+      "position": [
+        9.5,
+        4.5,
+        2.8
+      ],
+      "yaw": 0.0,
+      "floor": "F2"
+    },
+    {
+      "id": "tp-sofa2",
+      "sourceId": "tp-sofa2",
+      "name": "二楼休闲沙发区",
+      "position": [
+        -4.4,
+        4.5,
+        5.0
+      ],
+      "yaw": 3.141593,
+      "floor": "F2"
+    },
+    {
+      "id": "tp-stair-e2",
+      "sourceId": "tp-stairE2",
+      "name": "东翼楼梯厅·二楼",
+      "position": [
+        22.5,
+        4.5,
+        -1.85
+      ],
+      "yaw": 3.141593,
+      "floor": "F2"
+    },
+    {
+      "id": "tp-stair-w2",
+      "sourceId": "tp-stairW2",
+      "name": "西翼楼梯厅·二楼",
+      "position": [
+        -22.5,
+        4.5,
+        -1.85
+      ],
+      "yaw": 3.141593,
+      "floor": "F2"
+    },
+    {
+      "id": "tp-storage2",
+      "sourceId": "tp-storage2",
+      "name": "二楼储藏间",
+      "position": [
+        17.75,
+        4.5,
+        -2.8
+      ],
+      "yaw": 3.141593,
+      "floor": "F2"
+    },
+    {
+      "id": "tp-wardrobe",
+      "sourceId": "tp-wardrobe",
+      "name": "主卧衣帽间",
+      "position": [
+        -16.6,
+        4.5,
+        -2.8
+      ],
+      "yaw": 3.141593,
+      "floor": "F2"
+    }
+  ],
+  "lights": [
+    {
+      "id": "f2-light-bed1",
+      "kind": "point",
+      "position": [
+        -9.5,
+        8.2,
+        4.75
+      ],
+      "intensity": 1.0,
+      "color": "#ffd9a0"
+    },
+    {
+      "id": "f2-light-bed2",
+      "kind": "point",
+      "position": [
+        16.0,
+        8.2,
+        4.75
+      ],
+      "intensity": 1.0,
+      "color": "#ffd9a0"
+    },
+    {
+      "id": "f2-light-bed3",
+      "kind": "point",
+      "position": [
+        22.5,
+        8.2,
+        4.75
+      ],
+      "intensity": 1.0,
+      "color": "#ffd9a0"
+    },
+    {
+      "id": "f2-light-elev-hall-w2",
+      "kind": "point",
+      "position": [
+        -7.7,
+        8.2,
+        -4.75
+      ],
+      "intensity": 1.0,
+      "color": "#ffd9a0"
+    },
+    {
+      "id": "f2-light-elev-hall2",
+      "kind": "point",
+      "position": [
+        7.7,
+        8.2,
+        -4.75
+      ],
+      "intensity": 1.0,
+      "color": "#ffd9a0"
+    },
+    {
+      "id": "f2-light-master",
+      "kind": "point",
+      "position": [
+        -19.5,
+        8.2,
+        4.75
+      ],
+      "intensity": 1.0,
+      "color": "#ffd9a0"
+    },
+    {
+      "id": "f2-light-master-bath",
+      "kind": "point",
+      "position": [
+        -11.8,
+        8.2,
+        -4.75
+      ],
+      "intensity": 1.0,
+      "color": "#ffd9a0"
+    },
+    {
+      "id": "f2-light-pantry2",
+      "kind": "point",
+      "position": [
+        15.25,
+        8.2,
+        -4.75
+      ],
+      "intensity": 1.0,
+      "color": "#ffd9a0"
+    },
+    {
+      "id": "f2-light-reading",
+      "kind": "point",
+      "position": [
+        11.7,
+        8.2,
+        -4.75
+      ],
+      "intensity": 1.0,
+      "color": "#ffd9a0"
+    },
+    {
+      "id": "f2-light-sitting",
+      "kind": "point",
+      "position": [
+        9.5,
+        8.2,
+        4.75
+      ],
+      "intensity": 1.0,
+      "color": "#ffd9a0"
+    },
+    {
+      "id": "f2-light-stair-e2",
+      "kind": "point",
+      "position": [
+        22.5,
+        8.2,
+        -4.75
+      ],
+      "intensity": 1.0,
+      "color": "#ffd9a0"
+    },
+    {
+      "id": "f2-light-stair-w2",
+      "kind": "point",
+      "position": [
+        -22.5,
+        8.2,
+        -4.75
+      ],
+      "intensity": 1.0,
+      "color": "#ffd9a0"
+    },
+    {
+      "id": "f2-light-storage2",
+      "kind": "point",
+      "position": [
+        17.75,
+        8.2,
+        -4.75
+      ],
+      "intensity": 1.0,
+      "color": "#ffd9a0"
+    },
+    {
+      "id": "f2-light-wardrobe",
+      "kind": "point",
+      "position": [
+        -16.6,
+        8.2,
+        -4.75
+      ],
+      "intensity": 1.0,
+      "color": "#ffd9a0"
+    }
+  ]
+}
