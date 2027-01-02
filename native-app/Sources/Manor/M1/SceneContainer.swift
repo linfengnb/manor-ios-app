@@ -24,7 +24,7 @@ struct AssembledNode {
 final class SceneContainer: ObservableObject {
     /// 场景根实体：挂到 RealityView / ARView 的 AnchorEntity 下
     let rootEntity = Entity()
-    private let sceneRoot = Entity(); let protagonist = ModelEntity(mesh: MeshResource.generateSphere(radius: 0.3), materials: [SimpleMaterial(color: .systemPink, roughness: 0.4, isMetallic: false)]); func updateProtagonist(position: SIMD3<Float>) { if protagonist.parent == nil { protagonist.scale = [1, 2.8, 1]; rootEntity.addChild(protagonist) }; protagonist.position = position + SIMD3<Float>(0, 0.9, 0) }
+    private let sceneRoot = Entity(); private let protagonist: Entity = { let root = Entity(); let m = SimpleMaterial(color: UIColor(red: 0.85, green: 0.85, blue: 0.88, alpha: 1), roughness: 0.6, isMetallic: false); let body = ModelEntity(mesh: .generateBox(size: [0.45, 0.9, 0.28]), materials: [m]); body.position = [0, 0.75, 0]; root.addChild(body); let head = ModelEntity(mesh: .generateSphere(radius: 0.22), materials: [m]); head.position = [0, 1.45, 0]; root.addChild(head); return root }(); private var envLightEntity: Entity?; private var doorOpenStates: [String: Bool] = [:]; private var doorBaseOrientations: [String: simd_quatf] = [:]; @discardableResult func toggleNearestDoor(from position: SIMD3<Float>, maxDistance: Float = 3.5) -> Bool { var bestId: String?; var bestEntity: Entity?; var bestDistance = maxDistance; for (id, entity) in doorEntities { let p = entity.position(relativeTo: nil); let dx = p.x - position.x; let dz = p.z - position.z; let d = sqrt(dx * dx + dz * dz); if d <= bestDistance { bestDistance = d; bestId = id; bestEntity = entity } }; guard let id = bestId, let entity = bestEntity else { return false }; if doorBaseOrientations[id] == nil { doorBaseOrientations[id] = entity.orientation }; let open = !(doorOpenStates[id] ?? false); doorOpenStates[id] = open; entity.orientation = simd_quatf(angle: open ? Float.pi / 2 : 0, axis: SIMD3<Float>(0, 1, 0)) * (doorBaseOrientations[id] ?? entity.orientation); setDoorCollider(doorId: id, blocking: !open); return true }; func updateProtagonist(position: SIMD3<Float>, visible: Bool = true) { if protagonist.parent == nil { rootEntity.addChild(protagonist) }; protagonist.position = position; protagonist.isEnabled = visible }
 
     private let resourceStore: ResourceStore
     private let eventBus: EventBus
@@ -41,7 +41,7 @@ final class SceneContainer: ObservableObject {
     private var subscriptions: [EventBus.Subscription] = []
 
     /// 昼夜系数 0=夜 1=昼（M3/M4 给氛围数值，M1 执行灯光缩放）
-    var dayNight: Float = 1.0 {
+    @Published var dayNight: Float = 1.0 {
         didSet { applyDayNight() }
     }
 
@@ -438,27 +438,10 @@ final class SceneContainer: ObservableObject {
         var sun = DirectionalLightComponent(color: .white, intensity: 2200)
                env.components.set(sun)
         env.orientation = simd_quatf(angle: -Float.pi / 3.2, axis: SIMD3<Float>(1, 0, 0))
-        rootEntity.addChild(env)
+        rootEntity.addChild(env); envLightEntity = env; applyDayNight()
     }
 
-    private func applyDayNight() {
-        let t = min(max(dayNight, 0), 1)
-        guard let scene = currentScene else { return }
-        for light in scene.lights {
-            guard let entity = lightEntities[light.id] else { continue }
-            let scale: Float = light.kind == "directional" ? (0.15 + 0.85 * t) : (1.25 - 0.45 * t)
-            if var point = entity.components[PointLightComponent.self] {
-                point.intensity = light.intensity * 1000 * scale
-                entity.components.set(point)
-            }
-            if var dir = entity.components[DirectionalLightComponent.self] {
-                dir.intensity = light.intensity * 1000 * scale
-                entity.components.set(dir)
-            }
-        }
-    }
-
-    private func applyShadowSetting() {
+    private func applyDayNight() { let t = min(max(dayNight, 0), 1); let sunIntensity: Float = t >= 0.45 ? 1100 + (t - 0.45) / 0.55 * 1100 : 260 + t / 0.45 * 840; let sunColor: UIColor = t > 0.75 ? .white : (t > 0.25 ? UIColor(red: 1.0, green: 0.55, blue: 0.25, alpha: 1) : UIColor(red: 0.35, green: 0.5, blue: 1.0, alpha: 1)); if var sun = envLightEntity?.components[DirectionalLightComponent.self] { sun.intensity = sunIntensity; sun.color = sunColor; envLightEntity?.components.set(sun) }; guard let scene = currentScene else { return }; for light in scene.lights { guard let entity = lightEntities[light.id] else { continue }; let scale: Float = light.kind == "directional" ? (0.15 + 0.85 * t) : (1.25 - 0.45 * t); if var point = entity.components[PointLightComponent.self] { point.intensity = light.intensity * 1000 * scale; entity.components.set(point) }; if var dir = entity.components[DirectionalLightComponent.self] { dir.intensity = light.intensity * 1000 * scale; dir.color = sunColor; entity.components.set(dir) } } }     private func applyShadowSetting() {
         for (_, entity) in lightEntities {
             if var dir = entity.components[DirectionalLightComponent.self] {
                                entity.components.set(dir)
