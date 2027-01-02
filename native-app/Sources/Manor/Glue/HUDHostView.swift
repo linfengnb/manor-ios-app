@@ -1,12 +1,12 @@
 import SwiftUI
 
 struct HUDHostView: View {
-    @EnvironmentObject private var appState: AppState
+    @ObservedObject var assembly: AppAssembly
     @State private var showTeleport = false
     @State private var showRemote = false
     @State private var panelExpanded = false
 
-    private var assembly: AppAssembly { appState.assembly }
+    
 
     var body: some View {
         ZStack {
