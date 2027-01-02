@@ -146,6 +146,7 @@ enum ManorEventName: String, Sendable {
 
 // MARK: - EventBus
 
+public
 final class EventBus: ObservableObject, @unchecked Sendable {
     /// 订阅句柄：持有期间订阅有效，释放即退订（RAII）
     final class Subscription {
