@@ -59,8 +59,7 @@ struct HUDHostView: View {
                         ),
                         onSelectCameraMode: { assembly.selectHUDCameraMode($0) },
                         onSelectCommand: { assembly.handleCommand($0) },
-                        onSelectMood: { assembly.handleMood($0) },
-                        onSelectPhase: { assembly.handlePhase($0) },
+                                                onSelectPhase: { assembly.handlePhase($0) },
                         onOpenTeleport: { showTeleport = true; showRemote = false },
                         onOpenRemote: { showRemote = true; showTeleport = false }
                     )
