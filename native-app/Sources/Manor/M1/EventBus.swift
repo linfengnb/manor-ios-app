@@ -12,7 +12,7 @@ import Combine
 // UI 相关订阅方应自行切回 MainActor（AppState 示例已做）。
 
 /// 楼层枚举（契约 §7.1 teleportPoints[].floor / §7.4 elevator.arrived）
-enum ManorFloor: String, Codable, CaseIterable, Sendable {
+public enum ManorFloor: String, Codable, CaseIterable, Sendable {
     case b2 = "B2"
     case b1 = "B1"
     case f1 = "F1"
