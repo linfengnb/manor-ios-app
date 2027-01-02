@@ -24,6 +24,7 @@ struct ContentView: View {
         ZStack {
             sceneView
                 .ignoresSafeArea()
+            .background(Color(red: 0.62, green: 0.78, blue: 0.92).ignoresSafeArea())
 
             // 顶部监测条
             VStack {
