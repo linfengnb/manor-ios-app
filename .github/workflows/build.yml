@@ -15,18 +15,14 @@ jobs:
         with:
           ref: assembly-ci
 
-      - name: Apply manor-hd-all-floors batch3 and batch4 overlay
+      - name: Apply manor-hd-batch12 overlay
         run: |
-          sed -i '' 's/interiorLightsOn entity/interiorLightsOn; entity/' native-app/Sources/Manor/M1/SceneContainer.swift; rm -rf .batch1 && mkdir .batch1
-          for z in *manor-hd-all-floors.zip *manor-hd-batch3.zip *manor-hd-batch4-complete.zip *manor-hd-batch5-ultimate.zip *manor-hd-batch6-master.zip *manor-hd-batch7-detail.zip *manor-hd-batch8-precision.zip *manor-hd-batch9-curtains.zip *manor-hd-batch10-final.zip *manor-hd-batch11-bugfix.zip; do unzip -o "$z" -d .batch1; done
+          rm -rf .batch1 && mkdir .batch1
+          for z in *manor-hd-batch12-ci-green.zip; do unzip -o "$z" -d .batch1; done
           find .batch1 -maxdepth 3 | head -80
           if [ -d .batch1/native-app ]; then cp -R .batch1/. .; else for d in .batch1/*/; do if [ -d "$d/native-app" ]; then cp -R "$d/." .; fi; done; fi
-          grep -n "func \|var \|let " native-app/Sources/Manor/Glue/CharacterController.swift; grep -rn "enum.*Weather\|enum.*Quality\|func setWeather\|func setQuality\|func consume" native-app/Sources/Manor/Glue/; true
-          sed -i '' "s/final class AppAssembly: ObservableObject {/final class AppAssembly: ObservableObject { @Published var playerPos2D = SIMD2<Float>.zero; @Published var playerYaw: Float = 0; @Published var currentFloorLabel = \"F1\"; @Published var weatherMode: ManorWeatherMode = .clear; @Published var qualityPreset: ManorQualityPreset = .standard60; @Published var soundEnabled = true; @Published var saveToastMessage: String?; @Published var smoothedFPS: Double = 60; @Published var currentFPS = 60; var footstepAccum: Float = 0; var fountainSoundAccum: Float = 0; @Published var quests: [ManorQuestItem] = []; @Published var achievements: [ManorAchievement] = []; @Published var interiorLightsOn = true; @Published var ambientMusicEnabled = true; let soundEngine = ManorSoundEngine();/" native-app/Sources/Manor/Glue/AppAssembly.swift
-          printf '\nextension CharacterController { func consume(_ intent: InputIntent) { switch intent { case .move(let m): apply(move: m); case .jump(let j): if j == .pressed { triggerJump() }; default: break } } }\n' >> native-app/Sources/Manor/Glue/AppAssembly.swift
-          sed -i '' '/faceCulling/d' native-app/Sources/Manor/M1/SceneContainer.swift; sed -i '' 's/interiorLightsOn entity/interiorLightsOn; entity/' native-app/Sources/Manor/M1/SceneContainer.swift
-          sed -i '' 's/interiorLightsOn entity/interiorLightsOn; entity/' native-app/Sources/Manor/M1/SceneContainer.swift; rm -rf .batch1
           ls native-app/Resources
+
       - name: Install XcodeGen
         run: brew install xcodegen
 
@@ -35,25 +31,24 @@ jobs:
         run: xcodegen generate
 
       - name: Build with xcodebuild
+        working-directory: native-app
         run: |
-          xcodebuild \
-            -project native-app/Manor.xcodeproj \
-            -scheme Manor \
-            -configuration Release \
-            -sdk iphoneos \
-            -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGNING_REQUIRED=NO \
-            build
+          xcodebuild -project Manor.xcodeproj -scheme Manor -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
 
-      - name: Package IPA
+      - name: Package unsigned IPA
+        working-directory: native-app
         run: |
-          mkdir -p Payload
-          cp -R build/Build/Products/Release-iphoneos/Manor.app Payload/
+          APP_PATH=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name '*.app' | head -n 1)
+          echo "APP_PATH=$APP_PATH"
+          test -n "$APP_PATH"
+          rm -rf Payload Manor.ipa
+          mkdir Payload
+          cp -R "$APP_PATH" Payload/
           zip -r Manor.ipa Payload
+          ls -lh Manor.ipa
 
-      - name: Upload artifact
+      - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
         with:
           name: Manor-IPA
-          path: Manor.ipa
+          path: native-app/Manor.ipa
