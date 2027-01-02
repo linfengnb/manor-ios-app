@@ -24,7 +24,7 @@ struct ContentView: View {
         ZStack {
             sceneView
                 .ignoresSafeArea()
-            .background(Color(red: 0.62, green: 0.78, blue: 0.92).ignoresSafeArea())
+            .background((sceneContainer.dayNight > 0.75 ? Color(red: 0.62, green: 0.78, blue: 0.92) : (sceneContainer.dayNight > 0.25 ? Color(red: 0.88, green: 0.56, blue: 0.38) : Color(red: 0.07, green: 0.10, blue: 0.20))).ignoresSafeArea())
 
             // 顶部监测条
             VStack {
@@ -235,7 +235,7 @@ struct ARSceneView: UIViewRepresentable {
     }
 
     func updateUIView(_ uiView: ARView, context: Context) {
-        // 实体树已由 SceneContainer 持有并原地更新，此处无需重建
+        let t = sceneContainer.dayNight; uiView.environment.background = .color(t > 0.75 ? UIColor(red: 0.62, green: 0.78, blue: 0.92, alpha: 1) : (t > 0.25 ? UIColor(red: 0.88, green: 0.56, blue: 0.38, alpha: 1) : UIColor(red: 0.07, green: 0.10, blue: 0.20, alpha: 1)))
     }
 
     func makeCoordinator() -> Coordinator { Coordinator() }
