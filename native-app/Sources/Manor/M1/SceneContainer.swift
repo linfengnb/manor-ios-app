@@ -24,7 +24,7 @@ struct AssembledNode {
 final class SceneContainer: ObservableObject {
     /// 场景根实体：挂到 RealityView / ARView 的 AnchorEntity 下
     let rootEntity = Entity()
-    private let sceneRoot = Entity()
+    private let sceneRoot = Entity(); let protagonist = ModelEntity(mesh: MeshResource.generateSphere(radius: 0.3), materials: [SimpleMaterial(color: .systemPink, roughness: 0.4, isMetallic: false)]); func updateProtagonist(position: SIMD3<Float>) { if protagonist.parent == nil { protagonist.scale = [1, 2.8, 1]; rootEntity.addChild(protagonist) }; protagonist.position = position + SIMD3<Float>(0, 0.9, 0) }
 
     private let resourceStore: ResourceStore
     private let eventBus: EventBus
