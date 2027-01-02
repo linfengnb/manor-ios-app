@@ -331,25 +331,25 @@ final class MemoryMonitor: ObservableObject {
     }
 
     static func footprintBytes() -> Int64 {
-        var usage = rusage_info_v4()
-        let result = withUnsafeMutablePointer(to: &usage) { pointer in
-            pointer.withMemoryRebound(to: rusage_info_t?.self, capacity: 1) { rebound in
-                proc_pid_rusage(getpid(), RUSAGE_INFO_V4, rebound)
+        var usage = task_vm_info_data_t()
+        var count = mach_msg_type_number_t(MemoryLayout<task_vm_info_data_t>.stride / MemoryLayout<integer_t>.stride); let result = withUnsafeMutablePointer(to: &usage) { pointer in
+            pointer.withMemoryRebound(to: integer_t.self, capacity: 1) { rebound in
+                task_info(mach_task_self_, task_flavor_t(TASK_VM_INFO), rebound, &count)
             }
         }
-        guard result == 0 else { return 0 }
-        return Int64(usage.ri_phys_footprint)
+        guard result == KERN_SUCCESS else { return 0 }
+        return Int64(usage.phys_footprint)
     }
 
     static func peakFootprintBytes() -> Int64 {
-        var usage = rusage_info_v4()
-        let result = withUnsafeMutablePointer(to: &usage) { pointer in
-            pointer.withMemoryRebound(to: rusage_info_t?.self, capacity: 1) { rebound in
-                proc_pid_rusage(getpid(), RUSAGE_INFO_V4, rebound)
+        var usage = task_vm_info_data_t()
+        var count = mach_msg_type_number_t(MemoryLayout<task_vm_info_data_t>.stride / MemoryLayout<integer_t>.stride); let result = withUnsafeMutablePointer(to: &usage) { pointer in
+            pointer.withMemoryRebound(to: integer_t.self, capacity: 1) { rebound in
+                task_info(mach_task_self_, task_flavor_t(TASK_VM_INFO), rebound, &count)
             }
         }
-        guard result == 0 else { return 0 }
-        return Int64(usage.ri_lifetime_max_phys_footprint)
+        guard result == KERN_SUCCESS else { return 0 }
+        return Int64(usage.phys_footprint)
     }
 
     static func thermalLabel() -> String {
