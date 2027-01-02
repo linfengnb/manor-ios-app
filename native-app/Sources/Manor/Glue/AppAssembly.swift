@@ -137,7 +137,7 @@ final class AppAssembly: ObservableObject {
 
     func step(deltaTime: Float) {
         guard let appState else { return }
-        character.step(deltaTime: deltaTime, cameraYaw: appState.cameraRig.yaw)
+        if appState.cameraRig.mode == .free { appState.cameraRig.applyFreeMove(forward: inputBus.currentMove.vector.y, right: inputBus.currentMove.vector.x, up: 0, deltaTime: deltaTime) } else { character.step(deltaTime: deltaTime, cameraYaw: appState.cameraRig.yaw) }
         appState.cameraRig.targetPosition = character.position
         train?.step(dt: Double(deltaTime))
         metro?.step(dt: Double(deltaTime))
@@ -180,7 +180,7 @@ final class AppAssembly: ObservableObject {
 
     func handlePhase(_ phase: String) {
         guard let dayPhase = ManorSaveState.DayPhase(rawValue: phase) else { return }
-        Task { await stateStore.update(phase: dayPhase) }
+        appState?.sceneContainer.dayNight = phase == "day" ? 1.0 : (phase == "dusk" ? 0.45 : 0.05); Task { await stateStore.update(phase: dayPhase) }
     }
 
     func handleCommand(_ command: String) {
