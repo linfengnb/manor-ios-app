@@ -312,8 +312,7 @@ final class SceneContainer: ObservableObject {
                 entity.components.set(component)
             case "directional":
                 var component = DirectionalLightComponent(color: color, intensity: light.intensity * 3)
-                component.isRealTimeShadowEnabled = !powerSaving
-                entity.components.set(component)
+                               entity.components.set(component)
                 entity.orientation = simd_quatf(angle: -Float.pi / 3, axis: SIMD3<Float>(1, 0, 0))
             case "spot":
                 var component = SpotLightComponent(color: color, intensity: intensity)
@@ -437,8 +436,7 @@ final class SceneContainer: ObservableObject {
         env.name = "Environment"
         // RealityKit 以 ImageBasedLight 提供环境照明；无 HDR 资源时用方向光兜底
         var sun = DirectionalLightComponent(color: .white, intensity: 2.2)
-        sun.isRealTimeShadowEnabled = !powerSaving
-        env.components.set(sun)
+               env.components.set(sun)
         env.orientation = simd_quatf(angle: -Float.pi / 3.2, axis: SIMD3<Float>(1, 0, 0))
         rootEntity.addChild(env)
     }
@@ -463,8 +461,7 @@ final class SceneContainer: ObservableObject {
     private func applyShadowSetting() {
         for (_, entity) in lightEntities {
             if var dir = entity.components[DirectionalLightComponent.self] {
-                dir.isRealTimeShadowEnabled = !powerSaving
-                entity.components.set(dir)
+                               entity.components.set(dir)
             }
             // 点光阴影开关在真机联调时按设备档位细化（骨架阶段方向光阴影已随省电开关）
         }
