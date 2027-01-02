@@ -15,7 +15,7 @@ struct MoveIntent: Sendable {
     /// 是否奔跑（摇杆推满或奔跑键）
     var isRunning: Bool
 
-    static let idle = MoveIntent(vector: .zero, magnitude: 0, isRunning: false)
+    static let idle = MoveIntent(vector: .zero, isRunning: false)
 
     init(vector: SIMD2<Float>, isRunning: Bool = false) {
         let length = simd_length(vector)
