@@ -194,7 +194,7 @@ public struct ManorBottomPanelView: View {
 
     public var body: some View {
         VStack(spacing: 8) {
-            HStack(spacing: 8) {
+            ScrollView(.horizontal, showsIndicators: false) { HStack(spacing: 8) {
                 Text("指挥").font(.caption).bold().frame(width: 36)
                 Button("庄园传送") { onOpenTeleport() }
                 Button("遥控器") { onOpenRemote() }
@@ -203,17 +203,17 @@ public struct ManorBottomPanelView: View {
                 }
                 Button("自动巡游") { onSelectCommand("auto-toggle") }
             }
-            .frame(minHeight: 44)
+            .frame(minHeight: 44).lineLimit(1).fixedSize(horizontal: true, vertical: false) }
 
-            HStack(spacing: 8) {
+            ScrollView(.horizontal, showsIndicators: false) { HStack(spacing: 8) {
                 Text("心情").font(.caption).bold().frame(width: 36)
                 Button("惬意") { onSelectMood(95) }
                 Button("平静") { onSelectMood(72) }
                 Button("慵懒") { onSelectMood(45) }
             }
-            .frame(minHeight: 44)
+            .frame(minHeight: 44).lineLimit(1).fixedSize(horizontal: true, vertical: false) }
 
-            HStack(spacing: 8) {
+            ScrollView(.horizontal, showsIndicators: false) { HStack(spacing: 8) {
                 Text("设置").font(.caption).bold().frame(width: 36)
                 Button("白天") { onSelectPhase("day") }
                 Button("黄昏") { onSelectPhase("dusk") }
@@ -221,7 +221,7 @@ public struct ManorBottomPanelView: View {
                 Button("自动昼夜") { onSelectPhase("auto") }
                 Toggle("省电30帧", isOn: $powerSave30Fps).labelsHidden()
             }
-            .frame(minHeight: 44)
+            .frame(minHeight: 44).lineLimit(1).fixedSize(horizontal: true, vertical: false) }
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
