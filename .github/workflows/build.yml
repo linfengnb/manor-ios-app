@@ -21,8 +21,8 @@ jobs:
           for z in *manor-hd-all-floors.zip *manor-hd-batch3.zip *manor-hd-batch4-complete.zip; do unzip -o "$z" -d .batch1; done
           find .batch1 -maxdepth 3 | head -80
           if [ -d .batch1/native-app ]; then cp -R .batch1/. .; else for d in .batch1/*/; do if [ -d "$d/native-app" ]; then cp -R "$d/." .; fi; done; fi
-          git checkout -- native-app/Sources/Manor/Glue/CharacterController.swift
-          sed -i '' "s/final class AppAssembly: ObservableObject {/final class AppAssembly: ObservableObject { @Published var playerPos2D = SIMD2<Float>.zero; @Published var playerYaw: Float = 0; @Published var currentFloorLabel = \"F1\"; @Published var weatherMode: WeatherMode?; @Published var qualityPreset: QualityPreset?; @Published var soundEnabled = true; @Published var saveToastMessage: String?; let soundEngine = ManorSoundEngineStub();/" native-app/Sources/Manor/Glue/AppAssembly.swift
+          grep -n "func \|var \|let " native-app/Sources/Manor/Glue/CharacterController.swift; grep -rn "enum.*Weather\|enum.*Quality\|func setWeather\|func setQuality\|func consume" native-app/Sources/Manor/Glue/; sed -i '' "s/weatherMode = mode$/weatherMode = mode.rawValue/; s/qualityPreset = preset$/qualityPreset = preset.rawValue/" native-app/Sources/Manor/Glue/AppAssembly.swift; true
+          sed -i '' "s/final class AppAssembly: ObservableObject {/final class AppAssembly: ObservableObject { @Published var playerPos2D = SIMD2<Float>.zero; @Published var playerYaw: Float = 0; @Published var currentFloorLabel = \"F1\"; @Published var weatherMode: String?; @Published var qualityPreset: String?; @Published var soundEnabled = true; @Published var saveToastMessage: String?; let soundEngine = ManorSoundEngineStub();/" native-app/Sources/Manor/Glue/AppAssembly.swift
           printf '\nfinal class ManorSoundEngineStub { var enabled = true; func playTeleport() {}; func playEmote() {}; func playInteract() {}; func playSave() {} }\n' >> native-app/Sources/Manor/Glue/AppAssembly.swift
           sed -i '' '/faceCulling/d' native-app/Sources/Manor/M1/SceneContainer.swift
           rm -rf .batch1
