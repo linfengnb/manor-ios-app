@@ -15,7 +15,7 @@ jobs:
         with:
           ref: assembly-ci
 
-      - name: Apply manor-hd-batch12 overlay
+      - name: Apply manor-hd-batch14 overlay
         run: |
           rm -rf .batch1 && mkdir .batch1
           for z in *manor-hd-batch14-detail.zip; do unzip -o "$z" -d .batch1; done
