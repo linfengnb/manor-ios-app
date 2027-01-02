@@ -85,7 +85,7 @@ final class AppState: ObservableObject {
             do {
                 let scene = try SceneData.load(from: url)
                 await sceneContainer.load(scene: scene)
-                currentSceneId = scene.sceneId; loadErrorMessage = nil; await handleTeleport("tp-f1-hall"); cameraRig.yaw = .pi; cameraRig.pitch = -0.35; cameraRig.distance = 10; return
+                currentSceneId = scene.sceneId; loadErrorMessage = nil; return
             } catch {
                 loadErrorMessage = "样本场景加载失败，已进入空场景：\(error.localizedDescription)"
             }
