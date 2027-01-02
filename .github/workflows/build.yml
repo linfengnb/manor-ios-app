@@ -18,7 +18,7 @@ jobs:
       - name: Apply manor-hd-batch12 overlay
         run: |
           rm -rf .batch1 && mkdir .batch1
-          for z in *manor-hd-batch12-ci-green.zip; do unzip -o "$z" -d .batch1; done
+          for z in *manor-hd-batch13-polish.zip; do unzip -o "$z" -d .batch1; done
           find .batch1 -maxdepth 3 | head -80
           if [ -d .batch1/native-app ]; then cp -R .batch1/. .; else for d in .batch1/*/; do if [ -d "$d/native-app" ]; then cp -R "$d/." .; fi; done; fi
           ls native-app/Resources
