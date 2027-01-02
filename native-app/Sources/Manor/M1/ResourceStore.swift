@@ -273,9 +273,9 @@ final class ResourceStore: ObservableObject, @unchecked Sendable {
     }
 
     private func loadUSDZMesh(id: String, url: URL) -> LoadedResource? {
-        // RealityKit Entity(contentsOf:) 同步加载 USDZ；骨架阶段提取首个 ModelEntity 的网格
+        // RealityKit Entity.load(contentsOf:) 同步加载 USDZ；骨架阶段提取首个 ModelEntity 的网格
         do {
-            let entity = try Entity(contentsOf: url)
+            let entity = try Entity.load(contentsOf: url)
             if let model = findFirstModelEntity(in: entity), let mesh = model.model?.mesh {
                 let size = (try? FileManager.default.attributesOfItem(atPath: url.path)[.size] as? Int) ?? 512 * 1024
                 let entry = LoadedResource(id: id, kind: .mesh, estimatedBytes: size)
@@ -360,10 +360,10 @@ enum GeneratedMeshFactory {
             return MeshResource.generateSphere(radius: 0.5)
         }
         if key.contains("cylinder") || key.contains("column") || key.contains("pillar") || key.contains("pole") {
-            return MeshResource.generateCylinder(height: 1, radius: 0.5)
+            return MeshResource.generateBox(size: [1, 1, 1])
         }
         if key.contains("cone") {
-            return MeshResource.generateCone(height: 1, radius: 0.5)
+            return MeshResource.generateBox(size: [1, 1, 1])
         }
         if key.contains("door") {
             return MeshResource.generateBox(size: SIMD3<Float>(0.9, 2.1, 0.08))
