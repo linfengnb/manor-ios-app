@@ -33,7 +33,7 @@ final class AppAssembly: ObservableObject {
     private var metro: MetroController?
     private var inputAdapter: InputIntentAdapter?
     private var intentSubscription: UUID?
-    private var persistAccumulator: Float = 0
+    private var persistAccumulator: Float = 0; private var autoDayNight = false; private var dayNightClock: Double = 0
     private var didBootstrap = false
 
     @Published var hudCameraMode: ManorCameraMode = .fixed
@@ -72,7 +72,7 @@ final class AppAssembly: ObservableObject {
         intentSubscription = appState.inputBus.subscribe { [weak self] intent in
             guard let self, let appState = self.appState else { return }
             appState.cameraRig.consume(intent)
-            self.character.consume(intent)
+            self.character.consume(intent); if case .interact = intent { appState.sceneContainer.toggleNearestDoor(from: self.character.position) }
             if case .cameraMode(let mode) = intent {
                 self.hudCameraMode = InputIntentAdapter.hudMode(from: InputIntentAdapter.m7Mode(from: mode))
                 Task { await self.stateStore.update(view: InputIntentAdapter.saveView(from: mode)) }
@@ -137,7 +137,7 @@ final class AppAssembly: ObservableObject {
 
     func step(deltaTime: Float) {
         guard let appState else { return }
-        if appState.cameraRig.mode == .free { appState.cameraRig.applyFreeMove(forward: appState.inputBus.currentMove.vector.y, right: appState.inputBus.currentMove.vector.x, up: 0, deltaTime: deltaTime) } else { character.step(deltaTime: deltaTime, cameraYaw: appState.cameraRig.yaw) }; appState.sceneContainer.updateProtagonist(position: character.position)
+        if appState.cameraRig.mode == .free { appState.cameraRig.applyFreeMove(forward: appState.inputBus.currentMove.vector.y, right: appState.inputBus.currentMove.vector.x, up: 0, deltaTime: deltaTime) } else { character.step(deltaTime: deltaTime, cameraYaw: appState.cameraRig.yaw) }; appState.sceneContainer.updateProtagonist(position: character.position, visible: appState.cameraRig.mode != .firstPerson); if autoDayNight { dayNightClock += Double(deltaTime); appState.sceneContainer.dayNight = Float(0.5 + 0.5 * sin(dayNightClock * 2 * Double.pi / 30)) }
         appState.cameraRig.targetPosition = character.position
         train?.step(dt: Double(deltaTime))
         metro?.step(dt: Double(deltaTime))
@@ -174,14 +174,9 @@ final class AppAssembly: ObservableObject {
         inputController?.selectCameraMode(InputIntentAdapter.m7Mode(from: mode))
     }
 
-    func handleMood(_ mood: Int) {
-        Task { await stateStore.update(mood: mood) }
-    }
+    
 
-    func handlePhase(_ phase: String) {
-        guard let dayPhase = ManorSaveState.DayPhase(rawValue: phase) else { return }
-        appState?.sceneContainer.dayNight = phase == "day" ? 1.0 : (phase == "dusk" ? 0.45 : 0.05); Task { await stateStore.update(phase: dayPhase) }
-    }
+    func handlePhase(_ phase: String) { if phase == "auto" { autoDayNight = true; return }; autoDayNight = false; guard let dayPhase = ManorSaveState.DayPhase(rawValue: phase) else { return }; appState?.sceneContainer.dayNight = phase == "day" ? 1.0 : (phase == "dusk" ? 0.45 : 0.05); Task { await stateStore.update(phase: dayPhase) } }
 
     func handleCommand(_ command: String) {
         if command == "auto-toggle" {
