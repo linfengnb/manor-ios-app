@@ -15,10 +15,10 @@ jobs:
         with:
           ref: assembly-ci
 
-      - name: Apply manor-hd-batch1 overlay
+      - name: Apply manor-hd-all-floors overlay
         run: |
           rm -rf .batch1 && mkdir .batch1
-          for z in *manor-hd-batch1.zip; do unzip -o "$z" -d .batch1; done
+          for z in *manor-hd-all-floors.zip; do unzip -o "$z" -d .batch1; done
           find .batch1 -maxdepth 3 | head -80
           if [ -d .batch1/native-app ]; then cp -R .batch1/. .; else for d in .batch1/*/; do if [ -d "$d/native-app" ]; then cp -R "$d/." .; fi; done; fi
           sed -i '' '/faceCulling/d' native-app/Sources/Manor/M1/SceneContainer.swift
