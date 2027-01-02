@@ -366,7 +366,7 @@ enum GeneratedMeshFactory {
             return MeshResource.generateBox(size: [1, 1, 1])
         }
         if key.contains("door") {
-            return MeshResource.generateBox(size: SIMD3<Float>(0.9, 2.1, 0.08))
+            return MeshResource.generateBox(size: [1, 1, 1])
         }
         if key.contains("wall") {
             return MeshResource.generateBox(size: SIMD3<Float>(1, 1, 0.12))
@@ -400,7 +400,7 @@ enum GeneratedMeshFactory {
     static func isPlaceholderName(_ name: String) -> Bool {
         let known = ["carpet", "floor", "plane", "sphere", "ball", "globe", "cylinder", "column",
                      "pillar", "pole", "cone", "door", "wall", "stair", "step", "table", "desk",
-                     "sofa", "couch", "bed", "water", "pool", "box", "rect", "hi", "lo"]
+                     "sofa", "couch", "bed", "water", "pool", "box", "rect", "hi", "lo", "elevator", "cabin", "slab", "rail", "track"]
         let key = name.lowercased()
         return !known.contains { key.contains($0) }
     }
@@ -417,7 +417,7 @@ enum MaterialFactory {
         var roughness: Float = 0.8
         var metallic: Float = 0.0
 
-        if key.contains("carpet-red") || key.contains("carpet") {
+        if key.contains("floor") || key.contains("slab") { baseColor = UIColor(red: 0.76, green: 0.71, blue: 0.63, alpha: 1); roughness = 0.8 } else if key.contains("carpet-red") || key.contains("carpet") {
             baseColor = UIColor(red: 0.55, green: 0.08, blue: 0.12, alpha: 1); roughness = 0.95
         } else if key.contains("wood") || key.contains("oak") {
             baseColor = UIColor(red: 0.62, green: 0.42, blue: 0.24, alpha: 1); roughness = 0.65
