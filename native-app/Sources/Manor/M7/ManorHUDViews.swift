@@ -167,7 +167,6 @@ public struct ManorBottomPanelView: View {
     @Binding public var powerSave30Fps: Bool
     public let onSelectCameraMode: (ManorCameraMode) -> Void
     public let onSelectCommand: (String) -> Void
-    public let onSelectMood: (Int) -> Void
     public let onSelectPhase: (String) -> Void
     public let onOpenTeleport: () -> Void
     public let onOpenRemote: () -> Void
@@ -177,7 +176,6 @@ public struct ManorBottomPanelView: View {
         powerSave30Fps: Binding<Bool>,
         onSelectCameraMode: @escaping (ManorCameraMode) -> Void,
         onSelectCommand: @escaping (String) -> Void,
-        onSelectMood: @escaping (Int) -> Void,
         onSelectPhase: @escaping (String) -> Void,
         onOpenTeleport: @escaping () -> Void,
         onOpenRemote: @escaping () -> Void
@@ -186,7 +184,6 @@ public struct ManorBottomPanelView: View {
         self._powerSave30Fps = powerSave30Fps
         self.onSelectCameraMode = onSelectCameraMode
         self.onSelectCommand = onSelectCommand
-        self.onSelectMood = onSelectMood
         self.onSelectPhase = onSelectPhase
         self.onOpenTeleport = onOpenTeleport
         self.onOpenRemote = onOpenRemote
