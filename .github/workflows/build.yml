@@ -21,7 +21,7 @@ jobs:
           for z in *manor-hd-batch14-detail.zip; do unzip -o "$z" -d .batch1; done
           find .batch1 -maxdepth 3 | head -80
           if [ -d .batch1/native-app ]; then cp -R .batch1/. .; else for d in .batch1/*/; do if [ -d "$d/native-app" ]; then cp -R "$d/." .; fi; done; fi
-          ls native-app/Resources
+          perl -i -pe 's/interiorLightsOn entity/interiorLightsOn; entity/' native-app/Sources/Manor/M1/SceneContainer.swift          
 
       - name: Install XcodeGen
         run: brew install xcodegen
