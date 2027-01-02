@@ -307,7 +307,7 @@ struct SceneFile: Codable, Sendable {
     }
 }
 
-/ MARK: - 加载与校验
+// MARK: - 加载与校验
 
 enum SceneData {
     /// 坐标范围（契约卷首 + §7.1）
