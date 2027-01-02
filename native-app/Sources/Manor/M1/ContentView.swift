@@ -64,7 +64,7 @@ struct ContentView: View {
             }
 
             // M7 HUD：三行面板 + 摇杆 + 顶部弹窗（Glue/HUDHostView.swift）
-            HUDHostView()
+            HUDHostView(assembly: appState.assembly)
         }
         .sheet(isPresented: $showDiagnostics) {
             DiagnosticsView()
