@@ -137,7 +137,7 @@ final class AppAssembly: ObservableObject {
 
     func step(deltaTime: Float) {
         guard let appState else { return }
-        if appState.cameraRig.mode == .free { appState.cameraRig.applyFreeMove(forward: inputBus.currentMove.vector.y, right: inputBus.currentMove.vector.x, up: 0, deltaTime: deltaTime) } else { character.step(deltaTime: deltaTime, cameraYaw: appState.cameraRig.yaw) }
+        if appState.cameraRig.mode == .free { appState.cameraRig.applyFreeMove(forward: appState.inputBus.currentMove.vector.y, right: appState.inputBus.currentMove.vector.x, up: 0, deltaTime: deltaTime) } else { character.step(deltaTime: deltaTime, cameraYaw: appState.cameraRig.yaw) }
         appState.cameraRig.targetPosition = character.position
         train?.step(dt: Double(deltaTime))
         metro?.step(dt: Double(deltaTime))
