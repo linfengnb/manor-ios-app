@@ -423,3 +423,4 @@ struct PerfBarView: View {
         }
     }
 }
+import Darwin
