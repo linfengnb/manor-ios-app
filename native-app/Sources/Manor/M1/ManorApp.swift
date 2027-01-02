@@ -100,7 +100,7 @@ final class AppState: ObservableObject {
 
     private func handleTeleport(_ teleportId: String) async {
         guard let point = sceneContainer.teleportPoint(id: teleportId) else {
-            loadErrorMessage = "传送点不存在：\(teleportId)"
+            if let sceneId = assembly.teleportManager?.pointsById[teleportId]?.sceneId, sceneId != currentSceneId { let fileId = sceneId == "out" ? "outdoor" : sceneId; if let url = Bundle.main.url(forResource: "scene-\(fileId)", withExtension: "json", subdirectory: "scenes") ?? Bundle.main.url(forResource: "scene-\(fileId)", withExtension: "json") { await loadScene(from: url); await handleTeleport(teleportId); return } }; loadErrorMessage = "传送点不存在：\(teleportId)"
             return
         }
         // 落点净空检测：半径 1.5m 内有非 trigger 碰撞体则偏移（契约 §7.1）
