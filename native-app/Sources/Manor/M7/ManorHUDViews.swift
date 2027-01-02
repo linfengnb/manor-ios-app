@@ -205,13 +205,6 @@ public struct ManorBottomPanelView: View {
             }
             .frame(minHeight: 44).lineLimit(1).fixedSize(horizontal: true, vertical: false) }
 
-            ScrollView(.horizontal, showsIndicators: false) { HStack(spacing: 8) {
-                Text("心情").font(.caption).bold().frame(width: 36)
-                Button("惬意") { onSelectMood(95) }
-                Button("平静") { onSelectMood(72) }
-                Button("慵懒") { onSelectMood(45) }
-            }
-            .frame(minHeight: 44).lineLimit(1).fixedSize(horizontal: true, vertical: false) }
 
             ScrollView(.horizontal, showsIndicators: false) { HStack(spacing: 8) {
                 Text("设置").font(.caption).bold().frame(width: 36)
