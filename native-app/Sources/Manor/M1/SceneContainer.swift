@@ -311,7 +311,7 @@ final class SceneContainer: ObservableObject {
                 component.attenuationRadius = 12
                 entity.components.set(component)
             case "directional":
-                var component = DirectionalLightComponent(color: color, intensity: light.intensity * 3)
+                var component = DirectionalLightComponent(color: color, intensity: light.intensity * 1000)
                                entity.components.set(component)
                 entity.orientation = simd_quatf(angle: -Float.pi / 3, axis: SIMD3<Float>(1, 0, 0))
             case "spot":
@@ -435,7 +435,7 @@ final class SceneContainer: ObservableObject {
         let env = Entity()
         env.name = "Environment"
         // RealityKit 以 ImageBasedLight 提供环境照明；无 HDR 资源时用方向光兜底
-        var sun = DirectionalLightComponent(color: .white, intensity: 2.2)
+        var sun = DirectionalLightComponent(color: .white, intensity: 2200)
                env.components.set(sun)
         env.orientation = simd_quatf(angle: -Float.pi / 3.2, axis: SIMD3<Float>(1, 0, 0))
         rootEntity.addChild(env)
@@ -452,7 +452,7 @@ final class SceneContainer: ObservableObject {
                 entity.components.set(point)
             }
             if var dir = entity.components[DirectionalLightComponent.self] {
-                dir.intensity = light.intensity * 3 * scale
+                dir.intensity = light.intensity * 1000 * scale
                 entity.components.set(dir)
             }
         }
