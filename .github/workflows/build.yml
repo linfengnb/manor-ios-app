@@ -18,7 +18,7 @@ jobs:
       - name: Apply manor-hd-all-floors batch3 and batch4 overlay
         run: |
           sed -i '' 's/interiorLightsOn entity/interiorLightsOn; entity/' native-app/Sources/Manor/M1/SceneContainer.swift; rm -rf .batch1 && mkdir .batch1
-          for z in *manor-hd-all-floors.zip *manor-hd-batch3.zip *manor-hd-batch4-complete.zip *manor-hd-batch5-ultimate.zip *manor-hd-batch6-master.zip *manor-hd-batch7-detail.zip; do unzip -o "$z" -d .batch1; done
+          for z in *manor-hd-all-floors.zip *manor-hd-batch3.zip *manor-hd-batch4-complete.zip *manor-hd-batch5-ultimate.zip *manor-hd-batch6-master.zip *manor-hd-batch7-detail.zip *manor-hd-batch8-precision.zip; do unzip -o "$z" -d .batch1; done
           find .batch1 -maxdepth 3 | head -80
           if [ -d .batch1/native-app ]; then cp -R .batch1/. .; else for d in .batch1/*/; do if [ -d "$d/native-app" ]; then cp -R "$d/." .; fi; done; fi
           grep -n "func \|var \|let " native-app/Sources/Manor/Glue/CharacterController.swift; grep -rn "enum.*Weather\|enum.*Quality\|func setWeather\|func setQuality\|func consume" native-app/Sources/Manor/Glue/; sed -i '' "s/weatherMode = mode$/weatherMode = mode.rawValue/; s/qualityPreset = preset$/qualityPreset = preset.rawValue/" native-app/Sources/Manor/Glue/AppAssembly.swift; true
