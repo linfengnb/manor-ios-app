@@ -307,14 +307,7 @@ struct SceneFile: Codable, Sendable {
     }
 }
 
-extension LightData {
-    init(id: String, kind: String, position: Vec3, intensity: Float, color: String) {
-        self.id = id; self.kind = kind; self.position = position
-        self.intensity = intensity; self.color = color
-    }
-}
-
-// MARK: - 加载与校验
+/ MARK: - 加载与校验
 
 enum SceneData {
     /// 坐标范围（契约卷首 + §7.1）
